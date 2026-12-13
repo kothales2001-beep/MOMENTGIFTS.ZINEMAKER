@@ -278,6 +278,16 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     <!-- Left Quick-Edit Sidebar (Photos & Text only) -->
     <aside class="no-print w-full lg:w-80 xl:w-96 bg-[#FAF6EC] border-b-2 lg:border-b-0 lg:border-r-2 border-[#1F1E1B] p-4 flex flex-col gap-4 lg:h-[calc(100vh-70px)] lg:sticky lg:top-[70px] overflow-y-auto">
       
+      <!-- Occasion Presets -->
+      <div class="bg-white rounded-2xl p-3.5 border-2 border-[#1F1E1B] shadow-[3px_3px_0px_#1F1E1B]">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#1F1E1B]/70">Occasion Preset</span>
+          <span class="text-[11px] font-semibold text-[#1F1E1B]/60">changes all wording</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-2"><button type="button" onclick="applyPreset('birthday')" id="preset-birthday" class="preset-btn rounded-xl px-2 py-2 bg-[#FAF6EC] text-[#1F1E1B] text-xs font-bold text-center border border-[#1F1E1B]/40 hover:bg-[#F4C63D]/50 transition">🎂 Birthday</button><button type="button" onclick="applyPreset('anniversary')" id="preset-anniversary" class="preset-btn rounded-xl px-2 py-2 bg-[#FAF6EC] text-[#1F1E1B] text-xs font-bold text-center border border-[#1F1E1B]/40 hover:bg-[#F4C63D]/50 transition">💍 Anniversary</button><button type="button" onclick="applyPreset('valentine')" id="preset-valentine" class="preset-btn rounded-xl px-2 py-2 bg-[#FAF6EC] text-[#1F1E1B] text-xs font-bold text-center border border-[#1F1E1B]/40 hover:bg-[#F4C63D]/50 transition">❤️ Valentine's</button><button type="button" onclick="applyPreset('friendship')" id="preset-friendship" class="preset-btn rounded-xl px-2 py-2 bg-[#FAF6EC] text-[#1F1E1B] text-xs font-bold text-center border border-[#1F1E1B]/40 hover:bg-[#F4C63D]/50 transition">👯 Friendship</button><button type="button" onclick="applyPreset('wedding')" id="preset-wedding" class="preset-btn rounded-xl px-2 py-2 bg-[#FAF6EC] text-[#1F1E1B] text-xs font-bold text-center border border-[#1F1E1B]/40 hover:bg-[#F4C63D]/50 transition">💒 Wedding</button></div>
+        <input id="preset-name" type="text" oninput="applyPreset(window._lastPreset||null,true)" placeholder="Names on cover (optional), e.g. Riya &amp; Aman" class="w-full px-3 py-2 text-xs border border-[#1F1E1B]/40 rounded-xl bg-[#FAF6EC] outline-none">
+      </div>
+
       <!-- Brand Palette / Theme Selector -->
       <div class="bg-white rounded-2xl p-3.5 border-2 border-[#1F1E1B] shadow-[3px_3px_0px_#1F1E1B]">
         <div class="flex items-center justify-between mb-2">
@@ -1580,6 +1590,22 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         btn.innerHTML = originalText;
         btn.disabled = false;
       }
+    }
+
+    const OCCASION_PRESETS = {"birthday": {"label": "Birthday", "theme": "yellow", "t": {"p1_kicker": "life's best", "p1_title": "MOMENTS", "p1_sub": "made to last", "p1_footer_bold": "PRECIOUS", "p1_footer_sub": "MEMORIES", "p2_badge_title": "Happy Birthday", "p2_badge_sub": "Let's celebrate your style", "p4_script": "Happy Birthday", "p4_heart_note": "Wishing you the happiest birthday. Love. You mean the world to me.", "p6_script": "Butterfly lover", "p7_cutout": "BIRTHDAY", "p7_song_label": "NOW PLAYING", "p7_song_title": "BIRTHDAY VIBES", "p7_song_time": "3:12", "p8_note1": "Thank you for the love, laughter, and all the little things you do. You make ordinary moments feel special. I'm so lucky to have you in my life. Here's to more memories together ♡", "p8_note2": "You don't need a special day to be remembered. You are special every day. Thank you for being you and for being such an important part of my story. ♡"}}, "anniversary": {"label": "Anniversary", "theme": "yellow", "t": {"p1_kicker": "our love, in print", "p1_title": "FOREVER", "p1_sub": "since day one", "p1_footer_bold": "HAPPY", "p1_footer_sub": "ANNIVERSARY", "p2_badge_title": "Happy Anniversary", "p2_badge_sub": "Here's to us", "p4_script": "Happy Anniversary", "p4_heart_note": "Every year with you is my favourite chapter. Here is to forever, my love.", "p6_script": "Our love story", "p7_cutout": "FOREVER", "p7_song_label": "NOW PLAYING", "p7_song_title": "OUR SONG", "p7_song_time": "3:45", "p8_note1": "Thank you for choosing me, every single day. Through every laugh, every fight and every adventure, you are still my favourite person. Here's to more years together ♡", "p8_note2": "Some stories are written once and kept forever. Ours is my favourite. Happy Anniversary, my love. ♡"}}, "valentine": {"label": "Valentine's", "theme": "blush", "t": {"p1_kicker": "with all my love", "p1_title": "LOVE", "p1_sub": "just for you", "p1_footer_bold": "BE MY", "p1_footer_sub": "VALENTINE", "p2_badge_title": "Be Mine", "p2_badge_sub": "Today and always", "p4_script": "Happy Valentine's", "p4_heart_note": "You are my favourite person, my safe place, my always. Happy Valentine's Day, love.", "p6_script": "My Valentine", "p7_cutout": "LOVE", "p7_song_label": "NOW PLAYING", "p7_song_title": "ENDLESS LOVE", "p7_song_time": "3:45", "p8_note1": "Loving you is the easiest thing I have ever done. Thank you for every smile, every hug and every little surprise. I'm so lucky to be yours ♡", "p8_note2": "If I had to choose again, I would choose you every time. Happy Valentine's Day, my love. ♡"}}, "friendship": {"label": "Friendship", "theme": "yellow", "t": {"p1_kicker": "partners in crime", "p1_title": "BESTIES", "p1_sub": "friends forever", "p1_footer_bold": "FRIENDSHIP", "p1_footer_sub": "EDITION", "p2_badge_title": "Best Friends", "p2_badge_sub": "Memories we made", "p4_script": "Best Friends Forever", "p4_heart_note": "Thank you for every laugh, every secret and every crazy memory. Life is better with you.", "p6_script": "Partner in crime", "p7_cutout": "BESTIES", "p7_song_label": "NOW PLAYING", "p7_song_title": "OUR SONG", "p7_song_time": "3:30", "p8_note1": "Thank you for being the one who gets me, even without words. Every trip, every joke and every late-night talk is a memory I'll keep forever ♡", "p8_note2": "Friends like you are rare. Thank you for being my person, in good days and bad. Here's to many more memories. ♡"}}, "wedding": {"label": "Wedding", "theme": "cream", "t": {"p1_kicker": "forever begins", "p1_title": "I DO", "p1_sub": "two hearts, one story", "p1_footer_bold": "OUR WEDDING", "p1_footer_sub": "DAY", "p2_badge_title": "Just Married", "p2_badge_sub": "Our forever begins", "p4_script": "Happily Ever After", "p4_heart_note": "Today I married my best friend. Thank you for choosing me, always.", "p6_script": "Happily ever after", "p7_cutout": "TOGETHER", "p7_song_label": "NOW PLAYING", "p7_song_title": "FIRST DANCE", "p7_song_time": "4:05", "p8_note1": "Today was the start of our greatest adventure. Thank you for saying yes, and for every promise we made today. I can't wait to build a life with you ♡", "p8_note2": "Of all the days of my life, this is my favourite so far. Here's to a lifetime of love, laughter and us. ♡"}}};
+    function applyPreset(key, fromName) {
+      if (!key || !OCCASION_PRESETS[key]) return;
+      window._lastPreset = key;
+      const p = OCCASION_PRESETS[key];
+      Object.assign(state.texts, p.t);
+      const nm = (document.getElementById('preset-name') || {}).value || '';
+      if (nm.trim()) state.texts.p1_sub = 'for ' + nm.trim();
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('ring-2','ring-[#1F1E1B]','bg-[#F4C63D]'));
+      const active = document.getElementById('preset-' + key);
+      if (active) active.classList.add('ring-2','ring-[#1F1E1B]','bg-[#F4C63D]');
+      if (!fromName && typeof setTheme === 'function') setTheme(p.theme);
+      renderAllViews();
+      if (!fromName) showToast(p.label + ' preset applied');
     }
 
     function resetAllDemoData() {
