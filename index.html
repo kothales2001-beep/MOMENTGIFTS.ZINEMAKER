@@ -73,6 +73,11 @@
       clip-path: path('M 42 75 C 42 75 4 49 4 24 C 4 10 15 2 26 2 C 33 2 39 6 42 12 C 45 6 51 2 58 2 C 69 2 80 10 80 24 C 80 49 42 75 42 75 Z');
     }
 
+    /* Photos can be dragged inside their frame */
+    .photo-slot { cursor: grab !important; touch-action: none; }
+    .photo-slot:active { cursor: grabbing !important; }
+    .photo-slot img { user-select: none; -webkit-user-drag: none; will-change: transform; }
+
     /* Interactive photo slot */
     .photo-slot {
       position: relative;
@@ -1061,8 +1066,8 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         // PAGE 7: MINI4 RIGHT (AUGUST Cutout Letters + Torn-Edge Main Couple Photo + Heart Photo + Dark Music Player)
         case 7:
           const letters = (t.p7_cutout || 'AUGUST').toUpperCase().slice(0, 8).split('');
-          const tileColors = ['#5B3A1E','#B3AC6C','#B8A04F','#4A3A2A','#D9A67F','#8E8A4E','#FAF6EC','#2B2B2B'];
-          const tileTextColors = ['#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC','#2B2B2B','#FAF6EC'];
+          const tileColors = ['#5B3A1E','#B3AC6C','#B8A04F','#4A3A2A','#D9A67F','#8E8A4E','#C9985A','#2B2B2B'];
+          const tileTextColors = ['#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC','#FAF6EC'];
           return `
             <div class="zine-page ${rotClass} bg-[#F8F6F1] p-2.5 flex flex-col justify-between overflow-hidden">
               ${renderPageBgSVG('#F8F6F1', 'none')}
@@ -1404,7 +1409,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         html += `<div class="space-y-2"><div class="font-bold text-[11px] uppercase tracking-wider text-[#1F1E1B]/60">Photos on this page</div>`;
         cfg.photos.forEach(item => {
           html += `
-            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/25">
+            <div class="p-2 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/25"><div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <img src="${state.photos[item.key]}" class="w-9 h-9 rounded-lg object-cover border border-[#1F1E1B]/30 shrink-0" />
                 <span class="font-semibold truncate">${item.label}</span>
@@ -1412,7 +1417,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
               <button onclick="triggerPhotoUpload('${item.key}')" class="px-2.5 py-1.5 rounded-lg bg-[#1F1E1B] text-[#FAF6EC] font-bold text-[11px] shrink-0 hover:bg-[#333]">
                 Replace
               </button>
-            </div>
+            </div>${adjUI(item.key)}</div>
           `;
         });
         html += `</div>`;
@@ -1450,21 +1455,224 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     // =========================================================================
     const fileInput = document.getElementById('global-photo-input');
 
+    // ---- Photo fit / position / zoom ----
+    // Each photo can be: "Fill frame" (cover, crops edges) or "Fit whole photo" (nothing cropped).
+    // Drag the photo on the page to reposition, Ctrl/Cmd + scroll to zoom, or use the sidebar sliders.
+    // Pan is stored as a fraction of the frame size, so it stays exact in print / PNG export.
+    function adjOf(k){ return (state.adj||{})[k] || {}; }
+    function getAdj(k){ const a=adjOf(k); return {tx:a.tx, ty:a.ty, z:a.z||1, fit:!!a.fit}; }
+    function saveAdj(k,patch){ state.adj=state.adj||{}; state.adj[k]=Object.assign({},adjOf(k),patch); }
+    const clampN=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+
+    function geom(img,a){
+      const sw=img.offsetWidth, sh=img.offsetHeight, nw=img.naturalWidth, nh=img.naturalHeight;
+      if(!sw||!sh||!nw||!nh) return null;
+      const s = a.fit ? Math.min(sw/nw,sh/nh) : Math.max(sw/nw,sh/nh);
+      const rw=nw*s*a.z, rh=nh*s*a.z;
+      return {sw,sh,rw,rh,mx:Math.max(0,(rw-sw)/2),my:Math.max(0,(rh-sh)/2)};
+    }
+    function effT(k,img){
+      const a=getAdj(k), g=geom(img,a); if(!g) return null;
+      let tx,ty;
+      if(a.tx!==undefined){ tx=a.tx*g.sw; ty=a.ty*g.sh; }
+      else if(a.fit){ tx=0; ty=0; }
+      else { // smart default: keep faces / upper part of the photo in view
+        const f=(state.focus||{})[k]||{cx:0.5,cy:0.38};
+        tx=-(f.cx-0.5)*g.rw; ty=-(f.cy-0.5)*g.rh;
+      }
+      return {a,g,tx:clampN(tx,-g.mx,g.mx),ty:clampN(ty,-g.my,g.my)};
+    }
+    const _avgCache={};
+    function avgColor(img,k){
+      const src=img.currentSrc||img.src, ck=k+'|'+src.length+'|'+src.slice(-40);
+      if(_avgCache[ck]) return _avgCache[ck];
+      try{
+        const c=document.createElement('canvas'); c.width=c.height=1;
+        const x=c.getContext('2d'); x.drawImage(img,0,0,1,1);
+        const d=x.getImageData(0,0,1,1).data;
+        return (_avgCache[ck]='rgb('+d[0]+','+d[1]+','+d[2]+')');
+      }catch(e){ return '#FAF6EC'; }
+    }
+    function keyOf(el){ const m=(el.getAttribute('onclick')||'').match(/triggerPhotoUpload\('(\w+)'\)/); return m?m[1]:null; }
+    function applyOne(img,k){
+      const a=getAdj(k);
+      img.style.objectFit=a.fit?'contain':'cover';
+      img.style.objectPosition='50% 50%';
+      img.style.backgroundColor=a.fit?avgColor(img,k):'';
+      const e=effT(k,img); if(!e) return;
+      img.style.transformOrigin='50% 50%';
+      img.style.transform=(e.tx||e.ty||a.z!==1)
+        ? 'translate('+(e.tx/e.g.sw*100)+'%, '+(e.ty/e.g.sh*100)+'%) scale('+a.z+')' : '';
+    }
+    function applyPhotoAdjust(){
+      document.querySelectorAll('.photo-slot[onclick*="triggerPhotoUpload"]').forEach(el=>{
+        const k=keyOf(el); if(!k) return;
+        const img=el.querySelector('img'); if(!img) return;
+        el.style.overflow='hidden';
+        if(!img.complete||!img.naturalWidth){
+          if(!img._mgl){ img._mgl=1; img.addEventListener('load',()=>{ img._mgl=0; applyOne(img,k); },{once:true}); }
+          return;
+        }
+        applyOne(img,k);
+      });
+    }
+    function imgFor(k){
+      const els=document.querySelectorAll('.photo-slot[onclick*="triggerPhotoUpload(\''+k+'\')"]');
+      for(const el of els){ const i=el.querySelector('img'); if(i&&i.offsetWidth>0) return i; }
+      return null;
+    }
+
+    // ----- Sidebar controls -----
+    function adjUI(k){
+      const a=getAdj(k), img=imgFor(k), e=img?effT(k,img):null;
+      const vx=e&&e.g.mx>0 ? clampN(50-(e.tx/e.g.mx)*50,0,100) : 50;
+      const vy=e&&e.g.my>0 ? clampN(50-(e.ty/e.g.my)*50,0,100) : 50;
+      const row=(lab,f,min,max,step,val)=>`<label class="flex items-center gap-2 text-[10px] font-semibold"><span class="w-16 shrink-0">${lab}</span><input type="range" data-k="${k}" data-f="${f}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="setAdj('${k}','${f}',this.value)" class="flex-1 accent-[#1F1E1B]"></label>`;
+      const on='bg-[#1F1E1B] text-[#FAF6EC]', off='bg-white text-[#1F1E1B]';
+      return `<details open class="mt-1.5"><summary class="cursor-pointer text-[11px] font-bold text-[#1F1E1B]/70 select-none">Fit, position &amp; zoom</summary><div class="mt-1.5 space-y-1.5">
+        <div class="flex gap-1.5">
+          <button type="button" onclick="setFit('${k}',false)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?off:on}">Fill frame</button>
+          <button type="button" onclick="setFit('${k}',true)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?on:off}">Fit whole photo</button>
+        </div>
+        ${row('Left / Right','x',0,100,1,vx)}${row('Up / Down','y',0,100,1,vy)}${row('Zoom','z',1,3,0.05,a.z)}
+        <div class="text-[10px] text-[#1F1E1B]/60 leading-snug">Tip: drag the photo directly on the page to move it. Ctrl/⌘ + scroll zooms.</div>
+        <button type="button" onclick="resetAdj('${k}')" class="text-[10px] font-bold underline text-[#1F1E1B]/70">Reset this photo</button></div></details>`;
+    }
+    function syncAdjUI(k){
+      const img=imgFor(k); if(!img) return;
+      const e=effT(k,img); if(!e) return;
+      const set=(f,v)=>{ const el=document.querySelector('input[data-k="'+k+'"][data-f="'+f+'"]'); if(el) el.value=v; };
+      set('x', e.g.mx>0 ? clampN(50-(e.tx/e.g.mx)*50,0,100) : 50);
+      set('y', e.g.my>0 ? clampN(50-(e.ty/e.g.my)*50,0,100) : 50);
+      set('z', e.a.z);
+    }
+    function setAdj(k,f,v){
+      v=parseFloat(v);
+      if(f==='z'){
+        saveAdj(k,{z:v});
+        // keep the current pan, re-clamped to the new zoom
+        const img=imgFor(k), e=img&&effT(k,img);
+        if(e) saveAdj(k,{tx:e.tx/e.g.sw,ty:e.ty/e.g.sh});
+      } else {
+        const img=imgFor(k), e=img&&effT(k,img); if(!e) return;
+        const cur={tx:e.tx,ty:e.ty};
+        if(f==='x') cur.tx=(50-v)/50*e.g.mx; else cur.ty=(50-v)/50*e.g.my;
+        saveAdj(k,{tx:cur.tx/e.g.sw,ty:cur.ty/e.g.sh});
+      }
+      applyPhotoAdjust();
+      if(f==='z') syncAdjUI(k);
+    }
+    function setFit(k,fit){
+      saveAdj(k,{fit:!!fit}); const a=adjOf(k); delete a.tx; delete a.ty; state.adj[k]=a;
+      applyPhotoAdjust(); renderSidebarControls();
+    }
+    function resetAdj(k){ if(state.adj) delete state.adj[k]; applyPhotoAdjust(); renderSidebarControls(); }
+
+    // ----- Drag to move, Ctrl/Cmd + wheel to zoom (directly on the page) -----
+    (function(){
+      let drag=null, suppress=false, hinted=false;
+      document.addEventListener('pointerdown',ev=>{
+        if(ev.button>0) return;
+        const el=ev.target.closest&&ev.target.closest('.photo-slot'); if(!el) return;
+        const k=keyOf(el); if(!k) return;
+        const img=el.querySelector('img'); if(!img) return;
+        const e=effT(k,img); if(!e) return;
+        drag={k,img,el,x0:ev.clientX,y0:ev.clientY,tx0:e.tx,ty0:e.ty,moved:false,
+              rot:!!el.closest('.rotate-180-page'),
+              sc:(el.getBoundingClientRect().width/(el.offsetWidth||1))||1};
+      });
+      document.addEventListener('pointermove',ev=>{
+        if(!drag) return;
+        let dx=ev.clientX-drag.x0, dy=ev.clientY-drag.y0;
+        if(!drag.moved && Math.hypot(dx,dy)<5) return;
+        drag.moved=true;
+        if(drag.rot){ dx=-dx; dy=-dy; }          // top-row pages are rotated 180°
+        dx/=drag.sc; dy/=drag.sc;
+        const a=getAdj(drag.k), g=geom(drag.img,a); if(!g) return;
+        saveAdj(drag.k,{tx:clampN(drag.tx0+dx,-g.mx,g.mx)/g.sw, ty:clampN(drag.ty0+dy,-g.my,g.my)/g.sh});
+        applyPhotoAdjust();
+        ev.preventDefault();
+      });
+      const end=()=>{
+        if(drag&&drag.moved){
+          suppress=true; setTimeout(()=>{suppress=false;},80);
+          syncAdjUI(drag.k);
+        }
+        drag=null;
+      };
+      document.addEventListener('pointerup',end);
+      document.addEventListener('pointercancel',end);
+      document.addEventListener('click',ev=>{ if(suppress){ ev.stopPropagation(); ev.preventDefault(); } },true);
+      document.addEventListener('wheel',ev=>{
+        if(!(ev.ctrlKey||ev.metaKey||ev.altKey)) return;
+        const el=ev.target.closest&&ev.target.closest('.photo-slot'); if(!el) return;
+        const k=keyOf(el); if(!k) return;
+        ev.preventDefault();
+        const z=clampN(getAdj(k).z*(ev.deltaY<0?1.06:1/1.06),1,3);
+        setAdj(k,'z',z);
+      },{passive:false});
+    })();
+
+    (function(){ let t; new MutationObserver(()=>{clearTimeout(t);t=setTimeout(applyPhotoAdjust,30);}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('DOMContentLoaded',applyPhotoAdjust); })();
+    // hidden view (booklet / sheet) has no layout yet, so re-apply whenever the view is switched
+    (function(){ const sv=switchView; switchView=function(m){ sv(m); setTimeout(applyPhotoAdjust,0); setTimeout(applyPhotoAdjust,120); }; })();
+
     function triggerPhotoUpload(photoKey) {
       pendingPhotoKey = photoKey;
       fileInput.value = '';
       fileInput.click();
     }
 
+    // Downscale very large phone photos (keeps the page fast and PNG export reliable)
+    function prepareImage(dataUrl, cb) {
+      const im = new Image();
+      im.onload = () => {
+        const MAX = 1800, w = im.naturalWidth, h = im.naturalHeight;
+        if (Math.max(w, h) <= MAX) { cb(dataUrl, im); return; }
+        const s = MAX / Math.max(w, h);
+        const c = document.createElement('canvas');
+        c.width = Math.round(w * s); c.height = Math.round(h * s);
+        const x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(im, 0, 0, c.width, c.height);
+        const out = c.toDataURL('image/jpeg', 0.92);
+        const im2 = new Image(); im2.onload = () => cb(out, im2); im2.src = out;
+      };
+      im.onerror = () => cb(dataUrl, null);
+      im.src = dataUrl;
+    }
+
     fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file || !pendingPhotoKey) return;
+      const key = pendingPhotoKey;
 
       const reader = new FileReader();
       reader.onload = (ev) => {
-        state.photos[pendingPhotoKey] = ev.target.result;
-        renderAllViews();
-        showToast('Photo updated!');
+        prepareImage(ev.target.result, (finalUrl, imgEl) => {
+          state.photos[key] = finalUrl;
+          if (state.adj) delete state.adj[key];
+          if (state.focus) delete state.focus[key];
+          renderAllViews();
+          showToast('Photo updated! Drag it to reposition • Ctrl/⌘ + scroll to zoom');
+
+          // Where supported (Chrome), centre the frame on detected faces automatically
+          if (imgEl && 'FaceDetector' in window) {
+            (async () => {
+              try {
+                const faces = await new window.FaceDetector({ fastMode: true, maxDetectedFaces: 8 }).detect(imgEl);
+                if (!faces.length) return;
+                let x1 = 1e9, y1 = 1e9, x2 = 0, y2 = 0;
+                faces.forEach(f => { const b = f.boundingBox;
+                  x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y);
+                  x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height); });
+                state.focus = state.focus || {};
+                state.focus[key] = { cx: (x1 + x2) / 2 / imgEl.naturalWidth, cy: (y1 + y2) / 2 / imgEl.naturalHeight };
+                applyPhotoAdjust();
+              } catch (err) { /* detector unavailable - keep default framing */ }
+            })();
+          }
+        });
       };
       reader.readAsDataURL(file);
     });
