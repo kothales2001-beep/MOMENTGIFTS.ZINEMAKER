@@ -560,6 +560,9 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         // Page 2 (MINI2_3 Left)
         p2_badge_title: 'Happy Birthday',
         p2_badge_sub: "Let's celebrate your style",
+        // Page 3 (mood board note)
+        p3_note_title: 'make a wish',
+        p3_note_body: 'another year, more memories to love ♡',
         // Page 4 (MINI3_3 Left)
         p4_script: 'Happy Birthday',
         p4_heart_note: 'Wishing you the happiest birthday. Love. You mean the world to me.',
@@ -830,6 +833,16 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
                 <div onclick="triggerPhotoUpload('p3_top')" class="photo-slot w-full h-[100px] bg-neutral-200">
                   <img src="${p.p3_top}" class="w-full h-full object-cover" />
                   <div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Edit</div>
+                </div>
+              </div>
+
+              <!-- Handwritten sticky note (fills the empty top-left area, editable) -->
+              <div class="absolute left-3 top-[68px] z-10 w-[92px] -rotate-3">
+                <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-9 h-3 bg-[#E2D3B5]/90 rotate-3 z-20"></div>
+                <div class="cursive-bg shadow-md border border-black/10 px-2 pt-3 pb-1.5">
+                  <div contenteditable="true" oninput="updateText('p3_note_title', this.innerText)" style="font-family:'Caveat',cursive;font-weight:700" class="text-[19px] leading-[1] text-[#1F1E1B]">${t.p3_note_title}</div>
+                  <div contenteditable="true" oninput="updateText('p3_note_body', this.innerText)" style="font-family:'Caveat',cursive;font-weight:600" class="text-[13px] leading-[14px] text-[#5E5246] mt-1">${t.p3_note_body}</div>
+                  <svg class="pointer-events-none ml-auto mt-0.5 w-3.5 h-3.5" viewBox="0 0 24 24" fill="#C9564B"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg>
                 </div>
               </div>
 
@@ -1327,7 +1340,10 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
           { key: 'p3_bl', label: 'Bottom Left Square Photo' },
           { key: 'p3_br', label: 'Bottom Right Square Photo' }
         ],
-        texts: []
+        texts: [
+          { key: 'p3_note_title', label: 'Sticky Note Title' },
+          { key: 'p3_note_body', label: 'Sticky Note Message', multiline: true }
+        ]
       },
       4: {
         title: 'Page 4 — 4-Photo Collage & Heart Wish',
@@ -1801,6 +1817,14 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     }
 
     const OCCASION_PRESETS = {"birthday": {"label": "Birthday", "theme": "yellow", "t": {"p1_kicker": "life's best", "p1_title": "MOMENTS", "p1_sub": "made to last", "p1_footer_bold": "PRECIOUS", "p1_footer_sub": "MEMORIES", "p2_badge_title": "Happy Birthday", "p2_badge_sub": "Let's celebrate your style", "p4_script": "Happy Birthday", "p4_heart_note": "Wishing you the happiest birthday. Love. You mean the world to me.", "p6_script": "Butterfly lover", "p7_cutout": "BIRTHDAY", "p7_song_label": "NOW PLAYING", "p7_song_title": "BIRTHDAY VIBES", "p7_song_time": "3:12", "p8_note1": "Thank you for the love, laughter, and all the little things you do. You make ordinary moments feel special. I'm so lucky to have you in my life. Here's to more memories together ♡", "p8_note2": "You don't need a special day to be remembered. You are special every day. Thank you for being you and for being such an important part of my story. ♡"}}, "anniversary": {"label": "Anniversary", "theme": "yellow", "t": {"p1_kicker": "our love, in print", "p1_title": "FOREVER", "p1_sub": "since day one", "p1_footer_bold": "HAPPY", "p1_footer_sub": "ANNIVERSARY", "p2_badge_title": "Happy Anniversary", "p2_badge_sub": "Here's to us", "p4_script": "Happy Anniversary", "p4_heart_note": "Every year with you is my favourite chapter. Here is to forever, my love.", "p6_script": "Our love story", "p7_cutout": "FOREVER", "p7_song_label": "NOW PLAYING", "p7_song_title": "OUR SONG", "p7_song_time": "3:45", "p8_note1": "Thank you for choosing me, every single day. Through every laugh, every fight and every adventure, you are still my favourite person. Here's to more years together ♡", "p8_note2": "Some stories are written once and kept forever. Ours is my favourite. Happy Anniversary, my love. ♡"}}, "valentine": {"label": "Valentine's", "theme": "blush", "t": {"p1_kicker": "with all my love", "p1_title": "LOVE", "p1_sub": "just for you", "p1_footer_bold": "BE MY", "p1_footer_sub": "VALENTINE", "p2_badge_title": "Be Mine", "p2_badge_sub": "Today and always", "p4_script": "Happy Valentine's", "p4_heart_note": "You are my favourite person, my safe place, my always. Happy Valentine's Day, love.", "p6_script": "My Valentine", "p7_cutout": "LOVE", "p7_song_label": "NOW PLAYING", "p7_song_title": "ENDLESS LOVE", "p7_song_time": "3:45", "p8_note1": "Loving you is the easiest thing I have ever done. Thank you for every smile, every hug and every little surprise. I'm so lucky to be yours ♡", "p8_note2": "If I had to choose again, I would choose you every time. Happy Valentine's Day, my love. ♡"}}, "friendship": {"label": "Friendship", "theme": "yellow", "t": {"p1_kicker": "partners in crime", "p1_title": "BESTIES", "p1_sub": "friends forever", "p1_footer_bold": "FRIENDSHIP", "p1_footer_sub": "EDITION", "p2_badge_title": "Best Friends", "p2_badge_sub": "Memories we made", "p4_script": "Best Friends Forever", "p4_heart_note": "Thank you for every laugh, every secret and every crazy memory. Life is better with you.", "p6_script": "Partner in crime", "p7_cutout": "BESTIES", "p7_song_label": "NOW PLAYING", "p7_song_title": "OUR SONG", "p7_song_time": "3:30", "p8_note1": "Thank you for being the one who gets me, even without words. Every trip, every joke and every late-night talk is a memory I'll keep forever ♡", "p8_note2": "Friends like you are rare. Thank you for being my person, in good days and bad. Here's to many more memories. ♡"}}, "wedding": {"label": "Wedding", "theme": "cream", "t": {"p1_kicker": "forever begins", "p1_title": "I DO", "p1_sub": "two hearts, one story", "p1_footer_bold": "OUR WEDDING", "p1_footer_sub": "DAY", "p2_badge_title": "Just Married", "p2_badge_sub": "Our forever begins", "p4_script": "Happily Ever After", "p4_heart_note": "Today I married my best friend. Thank you for choosing me, always.", "p6_script": "Happily ever after", "p7_cutout": "TOGETHER", "p7_song_label": "NOW PLAYING", "p7_song_title": "FIRST DANCE", "p7_song_time": "4:05", "p8_note1": "Today was the start of our greatest adventure. Thank you for saying yes, and for every promise we made today. I can't wait to build a life with you ♡", "p8_note2": "Of all the days of my life, this is my favourite so far. Here's to a lifetime of love, laughter and us. ♡"}}};
+    (function(){
+      const N={birthday:['make a wish','another year, more memories to love ♡'],
+               anniversary:['our story','every day with you is my favourite day ♡'],
+               friendship:['best of us','good times are better with you ♡'],
+               wedding:['forever starts','today, tomorrow & always ♡']};
+      Object.keys(OCCASION_PRESETS).forEach(k=>{ const n=N[k]||['little moments','the best memories are made together ♡'];
+        OCCASION_PRESETS[k].t.p3_note_title=n[0]; OCCASION_PRESETS[k].t.p3_note_body=n[1]; });
+    })();
     function applyPreset(key, fromName) {
       if (!key || !OCCASION_PRESETS[key]) return;
       window._lastPreset = key;
