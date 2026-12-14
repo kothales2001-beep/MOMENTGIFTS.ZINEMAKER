@@ -1,15 +1,3 @@
-Here is your updated HTML file with a **Photo Tray / Batch Uploader** built right into the left sidebar!
-
-### What was added:
-
-1. **Upload All Photos at Once:** Click **"+ Upload Photos"** (or drag & drop multiple images straight from your folder onto the tray) to load all your customer photos in one go.
-2. **Instant Drag-and-Drop onto Any Slot:** Drag any thumbnail from the Photo Tray directly onto any photo frame on the A4 fold sheet, the Booklet Preview, or the sidebar page photo cards—each slot highlights in gold when you hover over it.
-3. **One-Click "Auto-Fill All 18 Slots":** Automatically distributes your uploaded photos across every page in the zine with one click.
-4. **Click-to-Assign & Used Badges:** Shows a checkmark (`✓`) on photos already placed in the zine so you never lose track, and lets you click a tray photo to assign it directly to the active page's next slot.
-
-*(Note: All existing sample base64 images are preserved intact so the template works out of the box.)*
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,7 +98,8 @@ Here is your updated HTML file with a **Photo Tray / Batch Uploader** built righ
     }
 
     /* Drag-and-drop highlight when dragging from Photo Tray */
-    .photo-slot.drop-target-hover {
+    .photo-slot.drop-target-hover,
+    .sidebar-photo-drop.drop-target-hover {
       outline: 3px solid #F4C63D !important;
       outline-offset: -3px;
       box-shadow: 0 0 0 3px #1F1E1B, inset 0 0 0 999px rgba(244, 198, 61, 0.28) !important;
@@ -316,7 +305,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
   <!-- Main Workspace -->
   <div class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
 
-    <!-- Left Quick-Edit Sidebar -->
+    <!-- Left Quick-Edit Sidebar (Photos & Text only) -->
     <aside class="no-print w-full lg:w-80 xl:w-96 bg-[#FAF6EC] border-b-2 lg:border-b-0 lg:border-r-2 border-[#1F1E1B] p-4 flex flex-col gap-4 lg:h-[calc(100vh-70px)] lg:sticky lg:top-[70px] overflow-y-auto">
       
       <!-- BATCH PHOTO TRAY (Upload All at Once & Drag-and-Drop onto Any Slot) -->
@@ -1552,7 +1541,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
             const item = { id, name: file.name, dataUrl: finalUrl, focus: null };
             state.tray.push(item);
 
-            // Detect face focus asynchronously so dropped photos auto-center on faces
             if (imgEl && 'FaceDetector' in window) {
               (async () => {
                 try {
@@ -1610,14 +1598,12 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
       showToast('Photo placed! Drag inside frame to adjust position');
     }
 
-    // Clicking a photo in the tray places it into the next slot on the active page
     function quickAssignFromTray(id) {
       const item = state.tray.find(x => x.id === id);
       if (!item) return;
       const cfg = PAGE_CONFIGS[state.activePage];
       if (!cfg || !cfg.photos.length) return;
 
-      // Pick first slot on current page not yet using a tray photo, or cycle through slots
       const trayUrls = new Set(state.tray.map(t => t.dataUrl));
       let target = cfg.photos.find(p => !trayUrls.has(state.photos[p.key]));
       if (!target) {
@@ -1684,9 +1670,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
       }).join('');
     }
 
-    // Global Drag-and-Drop Wiring:
-    // 1) Dragging from Photo Tray -> Any .photo-slot on canvas or sidebar card
-    // 2) Dragging files directly from Desktop/Folder -> Photo Tray OR directly onto any .photo-slot
     (function setupDragAndDrop() {
       document.addEventListener('dragstart', (e) => {
         const thumb = e.target.closest && e.target.closest('.tray-thumb');
@@ -1734,7 +1717,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
           el.classList.remove('drop-target-hover', 'tray-drop-active');
         });
 
-        // Case A: Dropping OS files onto the Photo Tray
         const trayCard = e.target.closest && e.target.closest('#photo-tray-card');
         if (trayCard && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
           e.preventDefault();
@@ -1742,7 +1724,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
           return;
         }
 
-        // Resolve target slot key from either canvas .photo-slot or sidebar .sidebar-photo-drop
         const slot = e.target.closest && (e.target.closest('.photo-slot') || e.target.closest('.sidebar-photo-drop'));
         if (!slot) return;
         const slotKey = slot.dataset.dropKey || keyOf(slot);
@@ -1750,7 +1731,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
 
         e.preventDefault();
 
-        // Case B: Dropping a thumbnail from the Photo Tray
         const trayId = draggedTrayItemId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
         if (trayId) {
           const item = state.tray.find(x => x.id === trayId);
@@ -1761,7 +1741,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
           }
         }
 
-        // Case C: Dropping an image file directly from Desktop/Folder onto a frame
         if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
           const file = Array.from(e.dataTransfer.files).find(f => f.type && f.type.startsWith('image/'));
           if (file) {
@@ -1803,11 +1782,10 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     }
     function effT(k,img){
       const a=getAdj(k), g=geom(img,a); if(!g) return null;
-      let tx,ty;
+      let tx=0, ty=0;
       if(a.tx!==undefined){ tx=a.tx*g.sw; ty=a.ty*g.sh; }
-      else if(a.fit){ tx=0; ty=0; }
-      else { // smart default: keep faces / upper part of the photo in view
-        const f=(state.focus||{})[k]||{cx:0.5,cy:0.38};
+      else if(!a.fit && (state.focus||{})[k]){
+        const f=state.focus[k];
         tx=-(f.cx-0.5)*g.rw; ty=-(f.cy-0.5)*g.rh;
       }
       return {a,g,tx:clampN(tx,-g.mx,g.mx),ty:clampN(ty,-g.my,g.my)};
@@ -1825,6 +1803,16 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     }
     function keyOf(el){ const m=(el.getAttribute('onclick')||'').match(/triggerPhotoUpload\('(\w+)'\)/); return m?m[1]:null; }
     function applyOne(img,k){
+      const raw=adjOf(k);
+      const hasCustom = raw.fit || raw.tx!==undefined || raw.ty!==undefined || (raw.z && raw.z!==1) || (state.focus||{})[k];
+      if(!hasCustom){
+        img.style.objectFit='';
+        img.style.objectPosition='';
+        img.style.backgroundColor='';
+        img.style.transformOrigin='';
+        img.style.transform='';
+        return;
+      }
       const a=getAdj(k);
       img.style.objectFit=a.fit?'contain':'cover';
       img.style.objectPosition='50% 50%';
@@ -1896,7 +1884,12 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
       saveAdj(k,{fit:!!fit}); const a=adjOf(k); delete a.tx; delete a.ty; state.adj[k]=a;
       applyPhotoAdjust(); renderSidebarControls();
     }
-    function resetAdj(k){ if(state.adj) delete state.adj[k]; applyPhotoAdjust(); renderSidebarControls(); }
+    function resetAdj(k){
+      if(state.adj) delete state.adj[k];
+      if(state.focus) delete state.focus[k];
+      applyPhotoAdjust();
+      renderSidebarControls();
+    }
 
     // ----- Drag to move, Ctrl/Cmd + wheel to zoom (directly on the page) -----
     (function(){
@@ -2179,5 +2172,3 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
   </script>
 </body>
 </html>
-
-```
