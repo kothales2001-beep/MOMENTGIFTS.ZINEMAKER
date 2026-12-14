@@ -631,4 +631,657 @@
                   <defs><linearGradient id="p1TopGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EDE8DF" stop-opacity="0.98"/><stop offset="68%" stop-color="#EDE8DF" stop-opacity="0.88"/><stop offset="100%" stop-color="#EDE8DF" stop-opacity="0"/></linearGradient></defs>
                   <rect width="240" height="100" fill="url(#p1TopGrad)"/>
                 </svg>
-                <div class="text-[8px] font-bold tracking-wide text-[#1F1E1B]
+                <div class="text-[8px] font-bold tracking-wide text-[#1F1E1B] pl-0.5"><span contenteditable="true" oninput="updateText('p1_kicker', this.innerText)">${t.p1_kicker}</span></div>
+                <div contenteditable="true" oninput="updateText('p1_title', this.innerText)" style="transform: scaleY(1.25); transform-origin: top;" class="font-serif-editorial font-bold text-[33px] leading-[0.9] tracking-[-0.02em] text-[#1F1E1B] text-center mt-1">${t.p1_title}</div>
+                <div contenteditable="true" oninput="updateText('p1_sub', this.innerText)" class="text-[7.5px] font-semibold text-right text-[#1F1E1B] mt-3 pr-0.5">${t.p1_sub}</div>
+              </div>
+              <div class="relative z-10 px-2.5 pb-2.5 pt-4 flex items-end justify-between">
+                <div class="leading-none">
+                  <div contenteditable="true" oninput="updateText('p1_footer_bold', this.innerText)" class="font-extrabold text-[11px] tracking-tight text-[#1F1E1B] drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)]">${t.p1_footer_bold}</div>
+                  <div contenteditable="true" oninput="updateText('p1_footer_sub', this.innerText)" class="text-[8.5px] font-bold tracking-wide text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mt-0.5">${t.p1_footer_sub}</div>
+                </div>
+                <div class="relative bg-white px-1.5 pt-1 pb-0.5 shadow-xs">
+                  <svg class="w-11 h-4" viewBox="0 0 64 22">
+                    <rect x="0" y="0" width="64" height="22" fill="#FFFFFF"/>
+                    <rect x="2" y="1" width="1.5" height="15" fill="#1F1E1B"/><rect x="8" y="1" width="2.5" height="14" fill="#1F1E1B"/><rect x="15" y="1" width="2" height="14" fill="#1F1E1B"/><rect x="22" y="1" width="3" height="14" fill="#1F1E1B"/><rect x="30" y="1" width="1.5" height="15" fill="#1F1E1B"/><rect x="36" y="1" width="2.5" height="14" fill="#1F1E1B"/><rect x="43" y="1" width="2" height="14" fill="#1F1E1B"/><rect x="50" y="1" width="3" height="14" fill="#1F1E1B"/><rect x="58" y="1" width="1.5" height="15" fill="#1F1E1B"/>
+                    <text x="32" y="21" font-family="monospace" font-size="4.5" text-anchor="middle" fill="#1F1E1B">4 034895 65237</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          `;
+        case 2:
+          return `
+            <div class="zine-page ${rotClass} graph-paper p-2 flex flex-col justify-between overflow-hidden">
+              ${renderPageBgSVG('#FAF8F2', 'grid')}
+              <div class="relative z-10 pt-1 pl-1">
+                <div class="grid grid-cols-7 gap-1 w-14 opacity-85">
+                  ${Array(21).fill('<span class="w-[2.5px] h-[2.5px] rounded-full bg-[#1F1E1B]"></span>').join('')}
+                </div>
+              </div>
+              <div class="relative z-10 ml-auto mr-3 my-auto w-[122px] p-1.5 shadow-lg -rotate-6 flex flex-col gap-1.5" style="background:#1F1E1B;">
+                <div onclick="triggerPhotoUpload('p2_strip1')" class="photo-slot w-full h-[74px] bg-neutral-200"><img src="${p.p2_strip1}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Photo 1</div></div>
+                <div onclick="triggerPhotoUpload('p2_strip2')" class="photo-slot w-full h-[74px] bg-neutral-200"><img src="${p.p2_strip2}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Photo 2</div></div>
+                <div onclick="triggerPhotoUpload('p2_strip3')" class="photo-slot w-full h-[74px] bg-neutral-200"><img src="${p.p2_strip3}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Photo 3</div></div>
+              </div>
+              <div class="absolute bottom-2 left-2 z-20">
+                <div class="relative w-[114px] px-2.5 py-2.5 text-center shadow-md rotate-[11deg] overflow-hidden" style="background:#5A4678;">
+                  <div contenteditable="true" oninput="updateText('p2_badge_title', this.innerText)" style="font-family:'Gaegu',cursive;font-weight:700" class="text-[16px] leading-none text-white mt-1">${t.p2_badge_title}</div>
+                  <div contenteditable="true" oninput="updateText('p2_badge_sub', this.innerText)" class="text-[7px] font-medium text-white/90 mt-1 leading-tight">${t.p2_badge_sub}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        case 3:
+          return `
+            <div class="zine-page ${rotClass} graph-paper p-2.5 flex flex-col justify-between overflow-hidden">
+              ${renderPageBgSVG('#FAF8F2', 'grid')}
+              <div class="relative z-10 ml-auto mt-3 mr-1 w-[114px] bg-white p-1.5 shadow-md border border-black/10">
+                <div onclick="triggerPhotoUpload('p3_top')" class="photo-slot w-full h-[100px] bg-neutral-200"><img src="${p.p3_top}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Edit</div></div>
+              </div>
+              <div class="absolute left-3 top-[68px] z-10 w-[92px] -rotate-3">
+                <div class="cursive-bg shadow-md border border-black/10 px-2 pt-3 pb-1.5">
+                  <div contenteditable="true" oninput="updateText('p3_note_title', this.innerText)" style="font-family:'Caveat',cursive;font-weight:700" class="text-[19px] leading-[1] text-[#1F1E1B]">${t.p3_note_title}</div>
+                  <div contenteditable="true" oninput="updateText('p3_note_body', this.innerText)" style="font-family:'Caveat',cursive;font-weight:600" class="text-[13px] leading-[14px] text-[#5E5246] mt-1">${t.p3_note_body}</div>
+                </div>
+              </div>
+              <div class="relative z-10 grid grid-cols-2 gap-2 items-start mb-4">
+                <div class="bg-white p-1 pb-2.5 shadow-md border border-black/10 mt-2"><div onclick="triggerPhotoUpload('p3_bl')" class="photo-slot w-full h-[88px] bg-neutral-200"><img src="${p.p3_bl}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Edit</div></div></div>
+                <div class="bg-white p-1 pb-2.5 shadow-md border border-black/10 -mt-1"><div onclick="triggerPhotoUpload('p3_br')" class="photo-slot w-full h-[88px] bg-neutral-200"><img src="${p.p3_br}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Edit</div></div></div>
+              </div>
+            </div>
+          `;
+        case 4:
+          return `
+            <div class="zine-page ${rotClass} bg-[#FAF6EC] relative overflow-hidden">
+              ${renderPageBgSVG('#FAF6EC', 'none')}
+              <div class="absolute inset-0 z-0">
+                <div onclick="triggerPhotoUpload('p4_tl')" class="photo-slot" style="position:absolute;left:0;top:0;width:52%;height:61%;border:1px solid #fff"><img src="${p.p4_tl}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 1</div></div>
+                <div onclick="triggerPhotoUpload('p4_tr')" class="photo-slot" style="position:absolute;left:52%;top:0;width:48%;height:46%;border:1px solid #fff"><img src="${p.p4_tr}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 2</div></div>
+                <div onclick="triggerPhotoUpload('p4_bl')" class="photo-slot" style="position:absolute;left:0;top:61%;width:52%;height:39%;border:1px solid #fff"><img src="${p.p4_bl}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 3</div></div>
+                <div onclick="triggerPhotoUpload('p4_br')" class="photo-slot" style="position:absolute;left:52%;top:46%;width:48%;height:54%;border:1px solid #fff"><img src="${p.p4_br}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 4</div></div>
+              </div>
+              <div class="absolute top-3 left-3 z-10">
+                <div contenteditable="true" oninput="updateText('p4_script', this.innerText)" style="font-family:'Dancing Script',cursive;font-weight:700" class="text-[25px] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] leading-[0.95]">${t.p4_script}</div>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                <div class="relative pointer-events-auto w-[142px] h-[126px] flex items-center justify-center">
+                  <svg class="pointer-events-none absolute inset-0 w-full h-full drop-shadow-md" viewBox="0 0 142 126">
+                    <path d="M71 116 C71 116 9 79 9 39 C9 17 26 6 44 6 C56 6 66 13 71 23 C76 13 86 6 98 6 C116 6 133 17 133 39 C133 79 71 116 71 116 Z" fill="#D8BC98" stroke="#FFFFFF" stroke-width="3"/>
+                  </svg>
+                  <p contenteditable="true" oninput="updateText('p4_heart_note', this.innerText)" style="font-family:'Dancing Script',cursive;font-weight:600" class="relative z-10 text-[10.5px] leading-[1.15] text-center text-[#1F1E1B] px-6 pt-1">${t.p4_heart_note}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        case 5:
+          return `
+            <div class="zine-page ${rotClass} bg-[#F8F5EE] paper-grain p-3 flex flex-col justify-between overflow-hidden">
+              ${renderPageBgSVG('#F8F5EE', 'grain')}
+              <div class="relative z-10 mx-auto my-auto w-[198px] bg-white p-2.5 pb-8 shadow-[0_6px_18px_rgba(0,0,0,0.14)] border border-black/10 rotate-1">
+                <div onclick="triggerPhotoUpload('p5_polaroid')" class="photo-slot w-full h-[176px] bg-neutral-100"><img src="${p.p5_polaroid}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-xs font-bold">📷 Edit Polaroid Photo</div></div>
+              </div>
+            </div>
+          `;
+        case 6:
+          return `
+            <div class="zine-page ${rotClass} bg-[#F8F6F1] flex flex-col justify-between overflow-hidden">
+              ${renderPageBgSVG('#F8F6F1', 'none')}
+              <div class="relative z-10 pt-8 px-3 flex items-center justify-center gap-1.5">
+                <span contenteditable="true" oninput="updateText('p6_script', this.innerText)" style="font-family:'Yellowtail',cursive" class="text-[26px] text-[#8B471C] leading-none">${t.p6_script}</span>
+              </div>
+              <div class="relative z-10 h-36 px-2">
+                <div class="absolute left-2 top-1 w-[114px] bg-white p-1 pb-3 shadow-md rotate-[7deg] border border-black/15 z-10"><div onclick="triggerPhotoUpload('p6_p1')" class="photo-slot w-full h-[98px] bg-neutral-200"><img src="${p.p6_p1}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Photo 1</div></div></div>
+                <div class="absolute right-2 top-2 w-[106px] bg-white p-1 pb-3 shadow-md rotate-[5deg] border border-black/15 z-0"><div onclick="triggerPhotoUpload('p6_p2')" class="photo-slot w-full h-[94px] bg-neutral-200"><img src="${p.p6_p2}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Photo 2</div></div></div>
+              </div>
+              <div class="relative z-10 h-28 w-full mt-1">
+                <div onclick="triggerPhotoUpload('p6_sunset')" class="photo-slot absolute inset-x-0 bottom-0 h-24 w-full" style="clip-path: polygon(0 12%, 14% 6%, 28% 14%, 44% 8%, 62% 15%, 80% 9%, 100% 14%, 100% 100%, 0 100%);"><img src="${p.p6_sunset}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Bottom Scenic Photo</div></div>
+                <div class="absolute right-2 bottom-1 w-[94px] bg-white p-1 pb-2.5 shadow-md border border-black/15 z-20"><div onclick="triggerPhotoUpload('p6_p3')" class="photo-slot w-full h-[78px] bg-neutral-200"><img src="${p.p6_p3}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Photo 3</div></div></div>
+              </div>
+            </div>
+          `;
+        case 7: {
+          const letters = (t.p7_cutout || 'AUGUST').toUpperCase().slice(0, 8).split('');
+          const tileColors = ['#5B3A1E','#B3AC6C','#B8A04F','#4A3A2A','#D9A67F','#8E8A4E','#C9985A','#2B2B2B'];
+          return `
+            <div class="zine-page ${rotClass} bg-[#F8F6F1] p-2.5 flex flex-col justify-between overflow-hidden">
+              ${renderPageBgSVG('#F8F6F1', 'none')}
+              <div class="relative z-10 flex items-center justify-center gap-0.5 pt-1">
+                ${letters.map((ch, idx) => `<span style="background:${tileColors[idx % tileColors.length]}; color:#FAF6EC; transform: rotate(${idx % 2 === 0 ? '-4deg' : '4deg'})" class="inline-block px-1.5 py-0.5 font-serif-editorial font-extrabold text-[17px] leading-none">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}
+              </div>
+              <div data-html2canvas-ignore="true" contenteditable="true" oninput="updateText('p7_cutout', this.innerText); renderAllViews();" class="no-print relative z-10 text-[7px] text-center text-[#1F1E1B]/50 -mt-1">(Click to edit word: ${t.p7_cutout})</div>
+              <div class="relative z-10 my-1 px-1">
+                <div onclick="triggerPhotoUpload('p7_main')" class="photo-slot w-full h-[132px] bg-white p-1.5 shadow-sm torn-note"><img src="${p.p7_main}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Edit Main Photo</div></div>
+              </div>
+              <div class="relative z-10 flex items-end justify-between gap-1.5 pb-1">
+                <div class="w-[82px] h-[76px] heart-clip bg-white p-1 shadow-md flex items-center justify-center shrink-0">
+                  <div onclick="triggerPhotoUpload('p7_heart')" class="photo-slot w-full h-full heart-clip bg-[#F4C63D]"><img src="${p.p7_heart}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷</div></div>
+                </div>
+                <div class="flex-1 flex flex-col mb-1">
+                  <div class="text-[5.5px] tracking-widest uppercase text-[#3A3630] font-bold text-center mb-0.5">${t.p7_song_label}</div>
+                  <div class="text-white rounded-xl px-2.5 py-2 shadow-md" style="background:#3A3632;">
+                    <div contenteditable="true" oninput="updateText('p7_song_title', this.innerText)" class="text-[8px] font-bold text-center tracking-wide truncate">${t.p7_song_title}</div>
+                    <div class="flex items-center justify-between mt-1.5 text-[7px] px-1"><span>1:43</span><span>◀◀ ❚❚ ▶▶</span><span contenteditable="true" oninput="updateText('p7_song_time', this.innerText)">${t.p7_song_time}</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        case 8:
+        default:
+          return `
+            <div class="zine-page ${rotClass} bg-[#FBF9F4] p-2.5 flex flex-col justify-between overflow-hidden">
+              ${renderPageBgSVG('#FBF9F4', 'none')}
+              <div class="relative z-10 h-[146px] w-full">
+                <div class="absolute left-1 top-2 w-[108px] bg-[#EFECE6] p-1.5 pb-4 shadow-[0_3px_8px_rgba(0,0,0,0.14)] border border-black/10 z-10"><div onclick="triggerPhotoUpload('p8_top')" class="photo-slot w-full h-[94px] bg-neutral-200"><img src="${p.p8_top}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Edit</div></div></div>
+                <div class="absolute right-0.5 top-11 w-[128px] torn-note p-2.5 shadow-xs z-20" style="background:#E5D3B8;"><p contenteditable="true" oninput="updateText('p8_note1', this.innerText)" class="text-[6.8px] leading-[1.32] font-medium text-[#1F1E1B]">${t.p8_note1}</p></div>
+              </div>
+              <div class="relative z-10 h-[152px] w-full">
+                <div class="absolute left-1 top-3 w-[106px] torn-note p-2.5 shadow-xs z-10" style="background:#E8D8C0;"><p contenteditable="true" oninput="updateText('p8_note2', this.innerText)" class="text-[6.8px] leading-[1.32] font-medium text-[#1F1E1B]">${t.p8_note2}</p></div>
+                <div class="absolute right-1.5 bottom-1 w-[112px] bg-[#EFECE6] p-1.5 pb-4 shadow-[0_3px_8px_rgba(0,0,0,0.14)] border border-black/10 z-10"><div onclick="triggerPhotoUpload('p8_bottom')" class="photo-slot w-full h-[96px] bg-neutral-200"><img src="${p.p8_bottom}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Edit</div></div></div>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    function renderAllViews() {
+      [5, 4, 3, 2].forEach(p => {
+        const container = document.getElementById(`sheet-slot-p${p}`);
+        const badge = container.querySelector('.fold-guide-badge');
+        container.innerHTML = renderPageHTML(p, true);
+        if (badge) container.appendChild(badge);
+      });
+      [6, 7, 8, 1].forEach(p => {
+        const container = document.getElementById(`sheet-slot-p${p}`);
+        const badge = container.querySelector('.fold-guide-badge');
+        container.innerHTML = renderPageHTML(p, false);
+        if (badge) container.appendChild(badge);
+      });
+      for (let p = 1; p <= 8; p++) {
+        const bSlot = document.getElementById(`booklet-slot-p${p}`);
+        if (bSlot) bSlot.innerHTML = renderPageHTML(p, false);
+      }
+      renderSidebarControls();
+      renderPhotoTray();
+    }
+
+    const PAGE_CONFIGS = {
+      1: { title: 'Page 1 — Front Cover', photos: [{ key: 'p1_cover', label: 'Full Cover Photo' }], texts: [{ key: 'p1_title', label: 'Magazine Masthead Title' }, { key: 'p1_kicker', label: 'Top Left Kicker' }, { key: 'p1_sub', label: 'Subtitle Right' }, { key: 'p1_footer_bold', label: 'Bottom Bold Label' }, { key: 'p1_footer_sub', label: 'Edition Subtext' }] },
+      2: { title: 'Page 2 — Film Strip & Lavender Scrapbook', photos: [{ key: 'p2_strip1', label: 'Film Strip Top Photo' }, { key: 'p2_strip2', label: 'Film Strip Middle Photo' }, { key: 'p2_strip3', label: 'Film Strip Bottom Photo' }], texts: [{ key: 'p2_badge_title', label: 'Purple Ticket Headline' }, { key: 'p2_badge_sub', label: 'Purple Ticket Subtitle' }] },
+      3: { title: 'Page 3 — Kraft Corners & 3-Photo Grid', photos: [{ key: 'p3_top', label: 'Top Right Square Photo' }, { key: 'p3_bl', label: 'Bottom Left Square Photo' }, { key: 'p3_br', label: 'Bottom Right Square Photo' }], texts: [{ key: 'p3_note_title', label: 'Sticky Note Title' }, { key: 'p3_note_body', label: 'Sticky Note Message', multiline: true }] },
+      4: { title: 'Page 4 — 4-Photo Collage & Heart Wish', photos: [{ key: 'p4_tl', label: 'Top Left Photo' }, { key: 'p4_tr', label: 'Top Right Photo' }, { key: 'p4_bl', label: 'Bottom Left Photo' }, { key: 'p4_br', label: 'Bottom Right Photo' }], texts: [{ key: 'p4_script', label: 'Top Left Script Overlay' }, { key: 'p4_heart_note', label: 'Center Kraft Heart Wish', multiline: true }] },
+      5: { title: 'Page 5 — Hero Taped Polaroid & Paper Boat', photos: [{ key: 'p5_polaroid', label: 'Center Polaroid Photo' }], texts: [] },
+      6: { title: 'Page 6 — Butterfly Lover Spread', photos: [{ key: 'p6_p1', label: 'Left Tilted Polaroid' }, { key: 'p6_p2', label: 'Right Tilted Polaroid' }, { key: 'p6_p3', label: 'Bottom Right Polaroid' }, { key: 'p6_sunset', label: 'Bottom Torn Scenic Photo' }], texts: [{ key: 'p6_script', label: 'Script Header' }] },
+      7: { title: 'Page 7 — Cutout Banner & Music Player', photos: [{ key: 'p7_main', label: 'Main Feature Photo' }, { key: 'p7_heart', label: 'Heart Frame Photo' }], texts: [{ key: 'p7_cutout', label: 'Cutout Banner Word (max 8 letters)' }, { key: 'p7_song_title', label: 'Song Title' }, { key: 'p7_song_label', label: 'Player Header Label' }, { key: 'p7_song_time', label: 'Track Length' }] },
+      8: { title: 'Page 8 — Last Page (Notes & Polaroids)', photos: [{ key: 'p8_top', label: 'Top Left Polaroid' }, { key: 'p8_bottom', label: 'Bottom Right Polaroid' }], texts: [{ key: 'p8_note1', label: 'Top Right Torn-Paper Note', multiline: true }, { key: 'p8_note2', label: 'Bottom Left Torn-Paper Note', multiline: true }] }
+    };
+
+    function selectSidebarPage(pageNum) {
+      state.activePage = pageNum;
+      document.querySelectorAll('.page-tab-btn').forEach(btn => {
+        const isSelected = Number(btn.dataset.pageTab) === pageNum;
+        btn.className = isSelected
+          ? 'page-tab-btn py-1.5 rounded-lg text-xs font-bold border border-[#1F1E1B] bg-[#F4C63D] text-[#1F1E1B]'
+          : 'page-tab-btn py-1.5 rounded-lg text-xs font-bold border border-[#1F1E1B]/30 bg-[#FAF6EC] text-[#1F1E1B] hover:bg-[#F4C63D]/30';
+      });
+      renderSidebarControls();
+    }
+
+    function renderSidebarControls() {
+      const cfg = PAGE_CONFIGS[state.activePage];
+      const container = document.getElementById('sidebar-editor-content');
+      let html = `<div class="font-bold text-sm text-[#1F1E1B] pb-1 border-b border-[#1F1E1B]/15">${cfg.title}</div>`;
+      if (cfg.photos.length > 0) {
+        html += `<div class="space-y-2"><div class="font-bold text-[11px] uppercase tracking-wider text-[#1F1E1B]/60">Photos on this page</div>`;
+        cfg.photos.forEach(item => {
+          html += `
+            <div data-slot-key="${item.key}" class="sidebar-photo-card p-2 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/25 transition">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="${state.photos[item.key]}" class="w-9 h-9 rounded-lg object-cover border border-[#1F1E1B]/30 shrink-0" />
+                  <span class="font-semibold truncate">${item.label}</span>
+                </div>
+                <button onclick="triggerPhotoUpload('${item.key}')" class="px-2.5 py-1.5 rounded-lg bg-[#1F1E1B] text-[#FAF6EC] font-bold text-[11px] shrink-0 hover:bg-[#333]">Replace</button>
+              </div>
+              ${adjUI(item.key)}
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+      if (cfg.texts.length > 0) {
+        html += `<div class="space-y-2 pt-1"><div class="font-bold text-[11px] uppercase tracking-wider text-[#1F1E1B]/60">Wording on this page</div>`;
+        cfg.texts.forEach(item => {
+          const val = state.texts[item.key] || '';
+          if (item.multiline) {
+            html += `<div><label class="block font-semibold mb-1 text-[#1F1E1B]/80">${item.label}</label><textarea rows="3" oninput="syncSidebarText('${item.key}', this.value)" class="w-full p-2 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30 focus:border-[#1F1E1B] outline-none text-xs">${val}</textarea></div>`;
+          } else {
+            html += `<div><label class="block font-semibold mb-1 text-[#1F1E1B]/80">${item.label}</label><input type="text" value="${val.replace(/"/g, '&quot;')}" oninput="syncSidebarText('${item.key}', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30 focus:border-[#1F1E1B] outline-none text-xs font-medium" /></div>`;
+          }
+        });
+        html += `</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    const batchTrayInput = document.getElementById('batch-tray-input');
+    function triggerBatchUpload() { batchTrayInput.value = ''; batchTrayInput.click(); }
+    batchTrayInput.addEventListener('change', (e) => { if (e.target.files && e.target.files.length > 0) addFilesToTray(e.target.files); });
+    function handleTrayDragOver(ev) { ev.preventDefault(); ev.stopPropagation(); const dz = document.getElementById('tray-dropzone'); if (dz) dz.classList.add('border-[#1F1E1B]', 'bg-[#F4C63D]/30'); }
+    function handleTrayDragLeave(ev) { ev.preventDefault(); ev.stopPropagation(); const dz = document.getElementById('tray-dropzone'); if (dz) dz.classList.remove('border-[#1F1E1B]', 'bg-[#F4C63D]/30'); }
+    function handleTrayDrop(ev) { ev.preventDefault(); ev.stopPropagation(); const dz = document.getElementById('tray-dropzone'); if (dz) dz.classList.remove('border-[#1F1E1B]', 'bg-[#F4C63D]/30'); if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length > 0) addFilesToTray(ev.dataTransfer.files); }
+    function naturalCompare(a, b) { return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }); }
+
+    function readAndPrepareFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          prepareImage(ev.target.result, (finalUrl, imgEl) => {
+            resolve({ id: 'tray_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), name: file.name, dataUrl: finalUrl, imgEl: imgEl });
+          });
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addFilesToTray(fileList) {
+      const imageFiles = Array.from(fileList).filter(f => f.type && f.type.startsWith('image/'));
+      if (!imageFiles.length) { showToast('Please select image files (JPG, PNG, WEBP)'); return; }
+      imageFiles.sort((a, b) => naturalCompare(a.name, b.name));
+      showToast(`Loading ${imageFiles.length} photo${imageFiles.length > 1 ? 's' : ''}...`);
+      const preparedItems = (await Promise.all(imageFiles.map(readAndPrepareFile))).filter(Boolean);
+      photoTray = photoTray.concat(preparedItems).sort((a, b) => naturalCompare(a.name, b.name));
+      renderPhotoTray();
+      showToast(`Added ${preparedItems.length} photo${preparedItems.length > 1 ? 's' : ''} to Photo Tray`);
+    }
+
+    function removeTrayPhoto(ev, trayId) {
+      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+      photoTray = photoTray.filter(item => item.id !== trayId);
+      renderPhotoTray();
+    }
+
+    function clearPhotoTray() { photoTray = []; renderPhotoTray(); showToast('Photo Tray cleared'); }
+    function isDataUrlPlacedOnCanvas(dataUrl) { return ALL_PHOTO_SLOTS.some(slotKey => state.photos[slotKey] === dataUrl); }
+
+    function renderPhotoTray() {
+      const countEl = document.getElementById('tray-count');
+      const gridEl = document.getElementById('tray-grid');
+      const clearBtn = document.getElementById('btn-tray-clear');
+      const autoFillBtn = document.getElementById('btn-autofill-all');
+      if (!countEl || !gridEl) return;
+      countEl.textContent = String(photoTray.length);
+      if (photoTray.length === 0) {
+        gridEl.classList.add('hidden'); gridEl.innerHTML = '';
+        if (clearBtn) clearBtn.classList.add('hidden');
+        if (autoFillBtn) autoFillBtn.classList.add('hidden');
+        return;
+      }
+      gridEl.classList.remove('hidden');
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      if (autoFillBtn) autoFillBtn.classList.remove('hidden');
+      gridEl.innerHTML = photoTray.map((item, idx) => {
+        const isPlaced = isDataUrlPlacedOnCanvas(item.dataUrl);
+        return `
+          <div draggable="true" data-tray-id="${item.id}" ondragstart="handleTrayThumbDragStart(event, '${item.id}')" ondragend="handleTrayThumbDragEnd(event)" onclick="assignTrayPhotoToActivePage('${item.id}')" title="${item.name.replace(/"/g, '&quot;')} — Drag onto any slot or click to assign to Page ${state.activePage}" class="group relative aspect-square rounded-lg overflow-hidden border border-[#1F1E1B]/40 bg-neutral-100 cursor-grab active:cursor-grabbing hover:ring-2 hover:ring-[#F4C63D] transition">
+            <img src="${item.dataUrl}" class="w-full h-full object-cover pointer-events-none" alt="${item.name.replace(/"/g, '&quot;')}" />
+            <span class="pointer-events-none absolute top-0.5 left-0.5 px-1 py-0.2 rounded bg-[#1F1E1B]/85 text-white text-[9px] font-bold leading-tight">${idx + 1}</span>
+            ${isPlaced ? `<span class="pointer-events-none absolute bottom-0.5 right-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>` : ''}
+            <button type="button" onclick="removeTrayPhoto(event, '${item.id}')" title="Remove from tray" class="opacity-0 group-hover:opacity-100 absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center shadow transition">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function detectFacesAndApply(key, imgEl) {
+      if (imgEl && 'FaceDetector' in window) {
+        (async () => {
+          try {
+            const faces = await new window.FaceDetector({ fastMode: true, maxDetectedFaces: 8 }).detect(imgEl);
+            if (!faces.length) return;
+            let x1 = 1e9, y1 = 1e9, x2 = 0, y2 = 0;
+            faces.forEach(f => { const b = f.boundingBox; x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y); x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height); });
+            state.focus = state.focus || {};
+            state.focus[key] = { cx: (x1 + x2) / 2 / imgEl.naturalWidth, cy: (y1 + y2) / 2 / imgEl.naturalHeight };
+            applyPhotoAdjust();
+          } catch (err) {}
+        })();
+      }
+    }
+
+    function applyPhotoToSlot(slotKey, dataUrl, imgEl, silent = false) {
+      state.photos[slotKey] = dataUrl;
+      if (state.adj) delete state.adj[slotKey];
+      if (state.focus) delete state.focus[slotKey];
+      if (!silent) renderAllViews();
+      detectFacesAndApply(slotKey, imgEl);
+    }
+
+    function assignTrayPhotoToActivePage(trayId) {
+      const item = photoTray.find(t => t.id === trayId);
+      if (!item) return;
+      const pageNum = state.activePage;
+      const cfg = PAGE_CONFIGS[pageNum];
+      if (!cfg || !cfg.photos || cfg.photos.length === 0) { showToast(`Page ${pageNum} has no photo slots`); return; }
+      const pageSlots = cfg.photos.map(p => p.key);
+      const trayUrls = new Set(photoTray.map(t => t.dataUrl));
+      let targetKey = pageSlots.find(k => !trayUrls.has(state.photos[k]));
+      if (!targetKey) {
+        const idx = (activePageSlotCursor[pageNum] || 0) % pageSlots.length;
+        targetKey = pageSlots[idx];
+        activePageSlotCursor[pageNum] = (idx + 1) % pageSlots.length;
+      } else {
+        activePageSlotCursor[pageNum] = (pageSlots.indexOf(targetKey) + 1) % pageSlots.length;
+      }
+      applyPhotoToSlot(targetKey, item.dataUrl, item.imgEl);
+      showToast(`Placed "${item.name}" on Page ${pageNum}`);
+    }
+
+    function autoFillAllSlots() {
+      if (photoTray.length === 0) { showToast('Upload photos to the Photo Tray first'); return; }
+      ALL_PHOTO_SLOTS.forEach((slotKey, index) => {
+        const item = photoTray[index % photoTray.length];
+        applyPhotoToSlot(slotKey, item.dataUrl, item.imgEl, true);
+      });
+      renderAllViews();
+      showToast(`Auto-filled all ${ALL_PHOTO_SLOTS.length} slots from ${photoTray.length} photo${photoTray.length > 1 ? 's' : ''}!`);
+    }
+
+    function handleTrayThumbDragStart(ev, trayId) {
+      draggedTrayId = trayId;
+      if (ev.dataTransfer) { ev.dataTransfer.effectAllowed = 'copy'; ev.dataTransfer.setData('text/plain', trayId); }
+    }
+
+    function handleTrayThumbDragEnd() {
+      draggedTrayId = null;
+      document.querySelectorAll('.drop-target-gold').forEach(el => el.classList.remove('drop-target-gold'));
+    }
+
+    function resolveDropTarget(target) {
+      if (!target || !target.closest) return null;
+      const slotEl = target.closest('.photo-slot');
+      if (slotEl) { const key = keyOf(slotEl); if (key) return { el: slotEl, key }; }
+      const cardEl = target.closest('.sidebar-photo-card');
+      if (cardEl && cardEl.dataset.slotKey) return { el: cardEl, key: cardEl.dataset.slotKey };
+      return null;
+    }
+
+    (function initSlotDropListeners() {
+      let currentHighlighted = null;
+      document.addEventListener('dragover', (ev) => {
+        const hit = resolveDropTarget(ev.target);
+        if (!hit) { if (currentHighlighted) { currentHighlighted.classList.remove('drop-target-gold'); currentHighlighted = null; } return; }
+        ev.preventDefault();
+        if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy';
+        if (currentHighlighted !== hit.el) {
+          if (currentHighlighted) currentHighlighted.classList.remove('drop-target-gold');
+          hit.el.classList.add('drop-target-gold');
+          currentHighlighted = hit.el;
+        }
+      });
+      document.addEventListener('dragleave', (ev) => {
+        if (!currentHighlighted) return;
+        const related = ev.relatedTarget;
+        if (!related || !currentHighlighted.contains(related)) { currentHighlighted.classList.remove('drop-target-gold'); currentHighlighted = null; }
+      });
+      document.addEventListener('drop', async (ev) => {
+        const hit = resolveDropTarget(ev.target);
+        if (currentHighlighted) { currentHighlighted.classList.remove('drop-target-gold'); currentHighlighted = null; }
+        if (!hit) return;
+        ev.preventDefault(); ev.stopPropagation();
+        const trayId = draggedTrayId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+        if (trayId) {
+          const item = photoTray.find(t => t.id === trayId);
+          if (item) { applyPhotoToSlot(hit.key, item.dataUrl, item.imgEl); showToast(`Assigned "${item.name}" to slot`); draggedTrayId = null; return; }
+        }
+        if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length > 0) {
+          const imageFiles = Array.from(ev.dataTransfer.files).filter(f => f.type && f.type.startsWith('image/'));
+          if (imageFiles.length > 0) {
+            imageFiles.sort((a, b) => naturalCompare(a.name, b.name));
+            const valid = (await Promise.all(imageFiles.map(readAndPrepareFile))).filter(Boolean);
+            if (valid.length > 0) {
+              photoTray = photoTray.concat(valid).sort((a, b) => naturalCompare(a.name, b.name));
+              applyPhotoToSlot(hit.key, valid[0].dataUrl, valid[0].imgEl);
+              showToast(`Assigned "${valid[0].name}" & added ${valid.length} photo${valid.length > 1 ? 's' : ''} to tray`);
+            }
+          }
+        }
+      });
+    })();
+
+    const fileInput = document.getElementById('global-photo-input');
+    function adjOf(k){ return (state.adj||{})[k] || {}; }
+    function getAdj(k){ const a=adjOf(k); return {tx:a.tx, ty:a.ty, z:a.z||1, fit:!!a.fit}; }
+    function saveAdj(k,patch){ state.adj=state.adj||{}; state.adj[k]=Object.assign({},adjOf(k),patch); }
+    const clampN=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+
+    function geom(img,a){
+      const sw=img.offsetWidth, sh=img.offsetHeight, nw=img.naturalWidth, nh=img.naturalHeight;
+      if(!sw||!sh||!nw||!nh) return null;
+      const s = a.fit ? Math.min(sw/nw,sh/nh) : Math.max(sw/nw,sh/nh);
+      const rw=nw*s*a.z, rh=nh*s*a.z;
+      return {sw,sh,rw,rh,mx:Math.max(0,(rw-sw)/2),my:Math.max(0,(rh-sh)/2)};
+    }
+    function effT(k,img){
+      const a=getAdj(k), g=geom(img,a); if(!g) return null;
+      let tx=0, ty=0;
+      if(a.tx!==undefined){ tx=a.tx*g.sw; ty=a.ty*g.sh; }
+      else if(a.fit){ tx=0; ty=0; }
+      else if((state.focus||{})[k]){ const f=state.focus[k]; tx=-(f.cx-0.5)*g.rw; ty=-(f.cy-0.5)*g.rh; }
+      return {a,g,tx:clampN(tx,-g.mx,g.mx),ty:clampN(ty,-g.my,g.my)};
+    }
+    const _avgCache={};
+    function avgColor(img,k){
+      const src=img.currentSrc||img.src, ck=k+'|'+src.length+'|'+src.slice(-40);
+      if(_avgCache[ck]) return _avgCache[ck];
+      try{
+        const c=document.createElement('canvas'); c.width=c.height=1;
+        const x=c.getContext('2d'); x.drawImage(img,0,0,1,1);
+        const d=x.getImageData(0,0,1,1).data;
+        return (_avgCache[ck]='rgb('+d[0]+','+d[1]+','+d[2]+')');
+      }catch(e){ return '#FAF6EC'; }
+    }
+    function keyOf(el){ const m=(el.getAttribute('onclick')||'').match(/triggerPhotoUpload\('(\w+)'\)/); return m?m[1]:null; }
+    function applyOne(img,k){
+      const rawA=adjOf(k);
+      const hasFocus=!!((state.focus||{})[k]);
+      const hasManual=rawA.tx!==undefined||rawA.ty!==undefined||(rawA.z&&rawA.z!==1)||!!rawA.fit;
+      if(!hasManual && !hasFocus){ img.style.objectFit='cover'; img.style.objectPosition=''; img.style.backgroundColor=''; img.style.transform=''; return; }
+      const a=getAdj(k);
+      img.style.objectFit=a.fit?'contain':'cover';
+      img.style.objectPosition='50% 50%';
+      img.style.backgroundColor=a.fit?avgColor(img,k):'';
+      const e=effT(k,img); if(!e) return;
+      img.style.transformOrigin='50% 50%';
+      img.style.transform=(e.tx||e.ty||a.z!==1) ? 'translate('+(e.tx/e.g.sw*100)+'%, '+(e.ty/e.g.sh*100)+'%) scale('+a.z+')' : '';
+    }
+    function applyPhotoAdjust(){
+      document.querySelectorAll('.photo-slot[onclick*="triggerPhotoUpload"]').forEach(el=>{
+        const k=keyOf(el); if(!k) return;
+        const img=el.querySelector('img'); if(!img) return;
+        el.style.overflow='hidden';
+        if(!img.complete||!img.naturalWidth){ if(!img._mgl){ img._mgl=1; img.addEventListener('load',()=>{ img._mgl=0; applyOne(img,k); },{once:true}); } return; }
+        applyOne(img,k);
+      });
+    }
+    function imgFor(k){
+      const els=document.querySelectorAll('.photo-slot[onclick*="triggerPhotoUpload(\''+k+'\')"]');
+      for(const el of els){ const i=el.querySelector('img'); if(i&&i.offsetWidth>0) return i; }
+      return null;
+    }
+    function adjUI(k){
+      const a=getAdj(k), img=imgFor(k), e=img?effT(k,img):null;
+      const vx=e&&e.g.mx>0 ? clampN(50-(e.tx/e.g.mx)*50,0,100) : 50;
+      const vy=e&&e.g.my>0 ? clampN(50-(e.ty/e.g.my)*50,0,100) : 50;
+      const row=(lab,f,min,max,step,val)=>`<label class="flex items-center gap-2 text-[10px] font-semibold"><span class="w-16 shrink-0">${lab}</span><input type="range" data-k="${k}" data-f="${f}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="setAdj('${k}','${f}',this.value)" class="flex-1 accent-[#1F1E1B]"></label>`;
+      const on='bg-[#1F1E1B] text-[#FAF6EC]', off='bg-white text-[#1F1E1B]';
+      return `<details open class="mt-1.5"><summary class="cursor-pointer text-[11px] font-bold text-[#1F1E1B]/70 select-none">Fit, position &amp; zoom</summary><div class="mt-1.5 space-y-1.5"><div class="flex gap-1.5"><button type="button" onclick="setFit('${k}',false)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?off:on}">Fill frame</button><button type="button" onclick="setFit('${k}',true)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?on:off}">Fit whole photo</button></div>${row('Left / Right','x',0,100,1,vx)}${row('Up / Down','y',0,100,1,vy)}${row('Zoom','z',1,3,0.05,a.z)}<div class="text-[10px] text-[#1F1E1B]/60 leading-snug">Tip: drag the photo directly on the page to move it. Ctrl/⌘ + scroll zooms.</div><button type="button" onclick="resetAdj('${k}')" class="text-[10px] font-bold underline text-[#1F1E1B]/70">Reset this photo</button></div></details>`;
+    }
+    function syncAdjUI(k){
+      const img=imgFor(k); if(!img) return;
+      const e=effT(k,img); if(!e) return;
+      const set=(f,v)=>{ const el=document.querySelector('input[data-k="'+k+'"][data-f="'+f+'"]'); if(el) el.value=v; };
+      set('x', e.g.mx>0 ? clampN(50-(e.tx/e.g.mx)*50,0,100) : 50);
+      set('y', e.g.my>0 ? clampN(50-(e.ty/e.g.my)*50,0,100) : 50);
+      set('z', e.a.z);
+    }
+    function setAdj(k,f,v){
+      v=parseFloat(v);
+      if(f==='z'){ saveAdj(k,{z:v}); const img=imgFor(k), e=img&&effT(k,img); if(e) saveAdj(k,{tx:e.tx/e.g.sw,ty:e.ty/e.g.sh}); }
+      else { const img=imgFor(k), e=img&&effT(k,img); if(!e) return; const cur={tx:e.tx,ty:e.ty}; if(f==='x') cur.tx=(50-v)/50*e.g.mx; else cur.ty=(50-v)/50*e.g.my; saveAdj(k,{tx:cur.tx/e.g.sw,ty:cur.ty/e.g.sh}); }
+      applyPhotoAdjust(); if(f==='z') syncAdjUI(k);
+    }
+    function setFit(k,fit){ saveAdj(k,{fit:!!fit}); const a=adjOf(k); delete a.tx; delete a.ty; state.adj[k]=a; applyPhotoAdjust(); renderSidebarControls(); }
+    function resetAdj(k){ if(state.adj) delete state.adj[k]; applyPhotoAdjust(); renderSidebarControls(); }
+
+    (function(){
+      let drag=null, suppress=false;
+      document.addEventListener('pointerdown',ev=>{
+        if(ev.button>0) return;
+        const el=ev.target.closest&&ev.target.closest('.photo-slot'); if(!el) return;
+        const k=keyOf(el); if(!k) return;
+        const img=el.querySelector('img'); if(!img) return;
+        const e=effT(k,img); if(!e) return;
+        drag={k,img,el,x0:ev.clientX,y0:ev.clientY,tx0:e.tx,ty0:e.ty,moved:false,rot:!!el.closest('.rotate-180-page'),sc:(el.getBoundingClientRect().width/(el.offsetWidth||1))||1};
+      });
+      document.addEventListener('pointermove',ev=>{
+        if(!drag) return;
+        let dx=ev.clientX-drag.x0, dy=ev.clientY-drag.y0;
+        if(!drag.moved && Math.hypot(dx,dy)<5) return;
+        drag.moved=true;
+        if(drag.rot){ dx=-dx; dy=-dy; }
+        dx/=drag.sc; dy/=drag.sc;
+        const a=getAdj(drag.k), g=geom(drag.img,a); if(!g) return;
+        saveAdj(drag.k,{tx:clampN(drag.tx0+dx,-g.mx,g.mx)/g.sw, ty:clampN(drag.ty0+dy,-g.my,g.my)/g.sh});
+        applyPhotoAdjust(); ev.preventDefault();
+      });
+      const end=()=>{ if(drag&&drag.moved){ suppress=true; setTimeout(()=>{suppress=false;},80); syncAdjUI(drag.k); } drag=null; };
+      document.addEventListener('pointerup',end); document.addEventListener('pointercancel',end);
+      document.addEventListener('click',ev=>{ if(suppress){ ev.stopPropagation(); ev.preventDefault(); } },true);
+      document.addEventListener('wheel',ev=>{
+        if(!(ev.ctrlKey||ev.metaKey||ev.altKey)) return;
+        const el=ev.target.closest&&ev.target.closest('.photo-slot'); if(!el) return;
+        const k=keyOf(el); if(!k) return;
+        ev.preventDefault();
+        setAdj(k,'z',clampN(getAdj(k).z*(ev.deltaY<0?1.06:1/1.06),1,3));
+      },{passive:false});
+    })();
+
+    (function(){ let t; new MutationObserver(()=>{clearTimeout(t);t=setTimeout(applyPhotoAdjust,30);}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('DOMContentLoaded',applyPhotoAdjust); })();
+    (function(){ const sv=switchView; switchView=function(m){ sv(m); setTimeout(applyPhotoAdjust,0); setTimeout(applyPhotoAdjust,120); }; })();
+
+    function triggerPhotoUpload(photoKey) { pendingPhotoKey = photoKey; fileInput.value = ''; fileInput.click(); }
+    function prepareImage(dataUrl, cb) {
+      const im = new Image();
+      im.onload = () => {
+        const MAX = 1800, w = im.naturalWidth, h = im.naturalHeight;
+        if (Math.max(w, h) <= MAX) { cb(dataUrl, im); return; }
+        const s = MAX / Math.max(w, h);
+        const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        const out = c.toDataURL('image/jpeg', 0.92);
+        const im2 = new Image(); im2.onload = () => cb(out, im2); im2.src = out;
+      };
+      im.onerror = () => cb(dataUrl, null);
+      im.src = dataUrl;
+    }
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !pendingPhotoKey) return;
+      const key = pendingPhotoKey;
+      const reader = new FileReader();
+      reader.onload = (ev) => { prepareImage(ev.target.result, (finalUrl, imgEl) => { applyPhotoToSlot(key, finalUrl, imgEl); showToast('Photo updated! Drag it to reposition • Ctrl/⌘ + scroll to zoom'); }); };
+      reader.readAsDataURL(file);
+    });
+
+    function updateText(key, newValue) { state.texts[key] = newValue; renderSidebarControls(); }
+    function syncSidebarText(key, newValue) { state.texts[key] = newValue; renderAllViews(); }
+    function setTheme(themeName) {
+      state.theme = themeName;
+      document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('ring-2', 'ring-[#1F1E1B]'));
+      document.getElementById(`theme-${themeName}`).classList.add('ring-2', 'ring-[#1F1E1B]');
+      renderAllViews(); showToast('Theme updated!');
+    }
+    function switchView(mode) {
+      state.viewMode = mode;
+      const sheetWrap = document.getElementById('print-sheet-wrapper'), bookletWrap = document.getElementById('booklet-preview-wrapper');
+      const btnSheet = document.getElementById('btn-view-sheet'), btnBooklet = document.getElementById('btn-view-booklet'), desc = document.getElementById('view-description');
+      if (mode === 'sheet') {
+        sheetWrap.classList.remove('hidden'); bookletWrap.classList.add('hidden'); bookletWrap.classList.remove('flex');
+        btnSheet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-[#1F1E1B] text-[#FAF6EC]';
+        btnBooklet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-[#1F1E1B] hover:bg-[#F4C63D]/40';
+        desc.innerHTML = '<strong>Single-Sheet A4 Imposition (24 × 16 cm):</strong> Top row (Pages 5, 4, 3, 2) is auto-rotated 180° so it folds upright into an 8-page 6 × 8 cm booklet.';
+      } else {
+        sheetWrap.classList.add('hidden'); bookletWrap.classList.remove('hidden'); bookletWrap.classList.add('flex');
+        btnBooklet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-[#1F1E1B] text-[#FAF6EC]';
+        btnSheet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-[#1F1E1B] hover:bg-[#F4C63D]/40';
+        desc.innerHTML = '<strong>Booklet Reading Preview:</strong> Preview every 6 × 8 cm spread upright before printing your A4 fold sheet.';
+      }
+    }
+    function toggleFoldGuides() {
+      const checked = document.getElementById('toggle-fold-lines').checked;
+      document.getElementById('center-cut-guide').style.display = checked ? 'flex' : 'none';
+      document.querySelectorAll('#a4-fold-sheet > div > div').forEach(cell => { cell.style.borderStyle = checked ? 'dashed' : 'none'; });
+    }
+    function toggleGuideModal(show) { document.getElementById('guide-modal').classList.toggle('hidden', !show); }
+    function printZine() { if (state.viewMode !== 'sheet') switchView('sheet'); setTimeout(() => window.print(), 150); }
+
+    async function downloadHighResPNG() {
+      if (state.viewMode !== 'sheet') switchView('sheet');
+      const btn = document.getElementById('btn-download-png'), originalText = btn.innerHTML;
+      btn.innerHTML = '<span>⏳</span> Exporting...'; btn.disabled = true;
+      const badges = document.querySelectorAll('.fold-guide-badge'); badges.forEach(b => b.style.display = 'none');
+      try {
+        const canvas = await html2canvas(document.getElementById('a4-fold-sheet'), { scale: 3, useCORS: true, backgroundColor: '#FFFFFF' });
+        const link = document.createElement('a'); link.download = 'MomentGifts-MiniZine-6x8cm-A4Sheet.png'; link.href = canvas.toDataURL('image/png'); link.click();
+        showToast('High-res 24×16 cm print sheet saved!');
+      } catch (err) { console.error(err); showToast('Use "Print / Save PDF" if external images block PNG export.'); }
+      finally { badges.forEach(b => b.style.display = ''); btn.innerHTML = originalText; btn.disabled = false; }
+    }
+
+    const OCCASION_PRESETS = {
+      birthday: { label: "Birthday", theme: "yellow", t: { p1_kicker: "life's best", p1_title: "MOMENTS", p1_sub: "made to last", p1_footer_bold: "PRECIOUS", p1_footer_sub: "MEMORIES", p2_badge_title: "Happy Birthday", p2_badge_sub: "Let's celebrate your style", p3_note_title: "make a wish", p3_note_body: "another year, more memories to love ♡", p4_script: "Happy Birthday", p4_heart_note: "Wishing you the happiest birthday. Love. You mean the world to me.", p6_script: "Butterfly lover", p7_cutout: "BIRTHDAY", p7_song_label: "NOW PLAYING", p7_song_title: "BIRTHDAY VIBES", p7_song_time: "3:12", p8_note1: "Thank you for the love, laughter, and all the little things you do. You make ordinary moments feel special. I'm so lucky to have you in my life. Here's to more memories together ♡", p8_note2: "You don't need a special day to be remembered. You are special every day. Thank you for being you and for being such an important part of my story. ♡" } },
+      anniversary: { label: "Anniversary", theme: "yellow", t: { p1_kicker: "our love, in print", p1_title: "FOREVER", p1_sub: "since day one", p1_footer_bold: "HAPPY", p1_footer_sub: "ANNIVERSARY", p2_badge_title: "Happy Anniversary", p2_badge_sub: "Here's to us", p3_note_title: "our story", p3_note_body: "every day with you is my favourite day ♡", p4_script: "Happy Anniversary", p4_heart_note: "Every year with you is my favourite chapter. Here is to forever, my love.", p6_script: "Our love story", p7_cutout: "FOREVER", p7_song_label: "NOW PLAYING", p7_song_title: "OUR SONG", p7_song_time: "3:45", p8_note1: "Thank you for choosing me, every single day. Through every laugh, every fight and every adventure, you are still my favourite person. Here's to more years together ♡", p8_note2: "Some stories are written once and kept forever. Ours is my favourite. Happy Anniversary, my love. ♡" } },
+      valentine: { label: "Valentine's", theme: "blush", t: { p1_kicker: "with all my love", p1_title: "LOVE", p1_sub: "just for you", p1_footer_bold: "BE MY", p1_footer_sub: "VALENTINE", p2_badge_title: "Be Mine", p2_badge_sub: "Today and always", p3_note_title: "little moments", p3_note_body: "the best memories are made together ♡", p4_script: "Happy Valentine's", p4_heart_note: "You are my favourite person, my safe place, my always. Happy Valentine's Day, love.", p6_script: "My Valentine", p7_cutout: "LOVE", p7_song_label: "NOW PLAYING", p7_song_title: "ENDLESS LOVE", p7_song_time: "3:45", p8_note1: "Loving you is the easiest thing I have ever done. Thank you for every smile, every hug and every little surprise. I'm so lucky to be yours ♡", p8_note2: "If I had to choose again, I would choose you every time. Happy Valentine's Day, my love. ♡" } },
+      friendship: { label: "Friendship", theme: "yellow", t: { p1_kicker: "partners in crime", p1_title: "BESTIES", p1_sub: "friends forever", p1_footer_bold: "FRIENDSHIP", p1_footer_sub: "EDITION", p2_badge_title: "Best Friends", p2_badge_sub: "Memories we made", p3_note_title: "best of us", p3_note_body: "good times are better with you ♡", p4_script: "Best Friends Forever", p4_heart_note: "Thank you for every laugh, every secret and every crazy memory. Life is better with you.", p6_script: "Partner in crime", p7_cutout: "BESTIES", p7_song_label: "NOW PLAYING", p7_song_title: "OUR SONG", p7_song_time: "3:30", p8_note1: "Thank you for being the one who gets me, even without words. Every trip, every joke and every late-night talk is a memory I'll keep forever ♡", p8_note2: "Friends like you are rare. Thank you for being my person, in good days and bad. Here's to many more memories. ♡" } },
+      wedding: { label: "Wedding", theme: "cream", t: { p1_kicker: "forever begins", p1_title: "I DO", p1_sub: "two hearts, one story", p1_footer_bold: "OUR WEDDING", p1_footer_sub: "DAY", p2_badge_title: "Just Married", p2_badge_sub: "Our forever begins", p3_note_title: "forever starts", p3_note_body: "today, tomorrow & always ♡", p4_script: "Happily Ever After", p4_heart_note: "Today I married my best friend. Thank you for choosing me, always.", p6_script: "Happily ever after", p7_cutout: "TOGETHER", p7_song_label: "NOW PLAYING", p7_song_title: "FIRST DANCE", p7_song_time: "4:05", p8_note1: "Today was the start of our greatest adventure. Thank you for saying yes, and for every promise we made today. I can't wait to build a life with you ♡", p8_note2: "Of all the days of my life, this is my favourite so far. Here's to a lifetime of love, laughter and us. ♡" } }
+    };
+
+    function applyPreset(key, fromName) {
+      if (!key || !OCCASION_PRESETS[key]) return;
+      window._lastPreset = key;
+      const p = OCCASION_PRESETS[key];
+      Object.assign(state.texts, p.t);
+      const nm = (document.getElementById('preset-name') || {}).value || '';
+      if (nm.trim()) state.texts.p1_sub = 'for ' + nm.trim();
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('ring-2','ring-[#1F1E1B]','bg-[#F4C63D]'));
+      const active = document.getElementById('preset-' + key);
+      if (active) active.classList.add('ring-2','ring-[#1F1E1B]','bg-[#F4C63D]');
+      if (!fromName && typeof setTheme === 'function') setTheme(p.theme);
+      renderAllViews();
+      if (!fromName) showToast(p.label + ' preset applied');
+    }
+
+    function resetAllDemoData() {
+      const keepActivePage = state.activePage, keepViewMode = state.viewMode;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.activePage = keepActivePage; state.viewMode = keepViewMode;
+      activePageSlotCursor = {};
+      renderAllViews();
+      showToast('Sample photos & text restored (Photo Tray preserved)');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.innerText = msg; toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { renderAllViews(); });
+  </script>
+</body>
+</html>
