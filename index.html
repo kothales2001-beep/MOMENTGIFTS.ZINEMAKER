@@ -1860,6 +1860,175 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     window.addEventListener('DOMContentLoaded', () => {
       renderAllViews();
     });
-  </script>
+  </script><!-- ===================================================================
+  PHOTO TRAY ADD-ON  (paste this whole block just BEFORE the final </body>)
+  - Upload many photos at once
+  - Photos stay in a tray (saved in the browser, survive refresh)
+  - Drag a photo from the tray onto any photo frame on the page
+  - Or: tap a tray photo, then tap a frame (works on phone/tablet)
+  - "Auto-fill all frames" button
+  - You can also drag files straight from your folder onto a frame
+==================================================================== -->
+<script>
+(function () {
+  // ---------- tiny IndexedDB store ----------
+  let db = null;
+  const openDB = () => new Promise(res => {
+    try {
+      const r = indexedDB.open('mg_photo_tray', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'id' });
+      r.onsuccess = () => { db = r.result; res(); };
+      r.onerror = () => res();
+    } catch (e) { res(); }
+  });
+  const tx = m => db.transaction('p', m).objectStore('p');
+  const dbAll = () => new Promise(res => { if (!db) return res([]);
+    const q = tx('readonly').getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); });
+  const dbPut = o => { if (db) try { tx('readwrite').put(o); } catch (e) {} };
+  const dbDel = id => { if (db) try { tx('readwrite').delete(id); } catch (e) {} };
+  const dbClear = () => { if (db) try { tx('readwrite').clear(); } catch (e) {} };
+
+  let tray = [];          // [{id, url}]
+  let selected = null;    // id of tapped photo
+
+  // ---------- helpers ----------
+  const readFile = f => new Promise(res => { const r = new FileReader(); r.onload = e => res(e.target.result); r.readAsDataURL(f); });
+  const shrink = url => new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const MAX = 1800, w = im.naturalWidth, h = im.naturalHeight;
+      if (Math.max(w, h) <= MAX) return res(url);
+      const s = MAX / Math.max(w, h), c = document.createElement('canvas');
+      c.width = Math.round(w * s); c.height = Math.round(h * s);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', 0.9));
+    };
+    im.onerror = () => res(url);
+    im.src = url;
+  });
+  const slotKey = el => { const m = (el.getAttribute('onclick') || '').match(/triggerPhotoUpload\('(\w+)'\)/); return m ? m[1] : null; };
+  const slotFrom = t => t.closest && t.closest('.photo-slot[onclick*="triggerPhotoUpload"]');
+
+  function place(key, url) {
+    state.photos[key] = url;
+    if (state.adj) delete state.adj[key];
+    if (state.focus) delete state.focus[key];
+    renderAllViews();
+  }
+
+  async function addFiles(files) {
+    const list = [...files].filter(f => f.type.startsWith('image/'));
+    if (!list.length) return;
+    for (const f of list) {
+      const url = await shrink(await readFile(f));
+      const item = { id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), url };
+      tray.push(item); dbPut(item);
+      renderTray();
+    }
+    showToast(list.length + ' photo(s) added to tray');
+  }
+
+  // ---------- tray UI ----------
+  function buildPanel() {
+    const aside = document.querySelector('aside');
+    if (!aside || document.getElementById('mg-tray')) return;
+    const box = document.createElement('div');
+    box.id = 'mg-tray';
+    box.style.cssText = 'background:#fff;border:2px solid #1F1E1B;border-radius:16px;padding:12px;box-shadow:3px 3px 0 #1F1E1B';
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7">Photo Tray</span>
+        <span id="mg-count" style="font-size:11px;font-weight:600;opacity:.6"></span>
+      </div>
+      <div id="mg-drop" style="border:2px dashed #1F1E1B80;border-radius:12px;padding:10px;text-align:center;font-size:11px;font-weight:600;cursor:pointer;background:#FAF6EC">
+        📂 Click to select many photos<br><span style="font-weight:500;opacity:.7">or drop them here</span>
+      </div>
+      <input id="mg-files" type="file" accept="image/*" multiple style="display:none">
+      <div id="mg-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;max-height:210px;overflow-y:auto"></div>
+      <div style="font-size:10px;line-height:1.35;margin-top:6px;opacity:.7">Drag a photo onto any frame on the page — or tap a photo, then tap a frame.</div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button id="mg-auto" style="flex:1;padding:6px;border:1.5px solid #1F1E1B;border-radius:10px;background:#1F1E1B;color:#FAF6EC;font-size:11px;font-weight:700">✨ Auto-fill all frames</button>
+        <button id="mg-clear" style="padding:6px 10px;border:1.5px solid #1F1E1B;border-radius:10px;background:#fff;font-size:11px;font-weight:700">Clear</button>
+      </div>`;
+    aside.insertBefore(box, aside.firstChild);
+
+    const drop = box.querySelector('#mg-drop'), inp = box.querySelector('#mg-files');
+    drop.onclick = () => inp.click();
+    inp.onchange = () => { addFiles(inp.files); inp.value = ''; };
+    drop.ondragover = e => { e.preventDefault(); drop.style.background = '#F4C63D55'; };
+    drop.ondragleave = () => drop.style.background = '#FAF6EC';
+    drop.ondrop = e => { e.preventDefault(); drop.style.background = '#FAF6EC'; addFiles(e.dataTransfer.files); };
+
+    box.querySelector('#mg-auto').onclick = () => {
+      if (!tray.length) return showToast('Add photos to the tray first');
+      Object.keys(state.photos).forEach((k, i) => {
+        state.photos[k] = tray[i % tray.length].url;
+        if (state.adj) delete state.adj[k];
+        if (state.focus) delete state.focus[k];
+      });
+      renderAllViews(); showToast('All frames filled — now swap any you like');
+    };
+    box.querySelector('#mg-clear').onclick = () => {
+      if (!tray.length || !confirm('Remove all photos from the tray?')) return;
+      tray = []; selected = null; dbClear(); renderTray();
+    };
+    renderTray();
+  }
+
+  function renderTray() {
+    const grid = document.getElementById('mg-grid'); if (!grid) return;
+    document.getElementById('mg-count').textContent = tray.length ? tray.length + ' photos' : '';
+    grid.innerHTML = '';
+    tray.forEach(it => {
+      const w = document.createElement('div');
+      w.style.cssText = 'position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:grab;border:2px solid ' + (it.id === selected ? '#1F1E1B' : 'transparent') + ';' + (it.id === selected ? 'box-shadow:0 0 0 2px #F4C63D' : '');
+      w.draggable = true;
+      w.innerHTML = `<img src="${it.url}" draggable="false" style="width:100%;height:100%;object-fit:cover"><span title="Remove" style="position:absolute;top:1px;right:1px;width:16px;height:16px;border-radius:50%;background:#1F1E1BCC;color:#fff;font-size:10px;line-height:16px;text-align:center;cursor:pointer">✕</span>`;
+      w.ondragstart = e => { e.dataTransfer.setData('text/mg-photo', it.id); e.dataTransfer.effectAllowed = 'copy'; };
+      w.onclick = e => {
+        if (e.target.tagName === 'SPAN') { tray = tray.filter(t => t.id !== it.id); dbDel(it.id); if (selected === it.id) selected = null; return renderTray(); }
+        selected = (selected === it.id) ? null : it.id; renderTray();
+        if (selected) showToast('Now tap a frame on the page');
+      };
+      grid.appendChild(w);
+    });
+  }
+
+  // ---------- drop onto frames (event delegation: survives re-render) ----------
+  document.addEventListener('dragover', e => {
+    const s = slotFrom(e.target);
+    if (s) { e.preventDefault(); s.style.outline = '3px solid #F4C63D'; }
+  });
+  document.addEventListener('dragleave', e => { const s = slotFrom(e.target); if (s) s.style.outline = ''; });
+  document.addEventListener('drop', async e => {
+    const s = slotFrom(e.target); if (!s) return;
+    e.preventDefault(); s.style.outline = '';
+    const key = slotKey(s); if (!key) return;
+    const id = e.dataTransfer.getData('text/mg-photo');
+    if (id) { const it = tray.find(t => t.id === id); if (it) place(key, it.url); return; }
+    const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/'));   // straight from folder
+    if (f) place(key, await shrink(await readFile(f)));
+  });
+
+  // ---------- tap-to-place (touch friendly) ----------
+  document.addEventListener('click', e => {
+    if (!selected) return;
+    const s = slotFrom(e.target); if (!s) return;
+    const key = slotKey(s), it = tray.find(t => t.id === selected);
+    if (!key || !it) return;
+    e.stopPropagation(); e.preventDefault();
+    place(key, it.url);
+  }, true);
+
+  // ---------- boot ----------
+  async function boot() {
+    await openDB();
+    tray = await dbAll();
+    buildPanel();
+  }
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
 </body>
 </html>
