@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moment Gifts — 6×8 cm Mini Zine Studio</title>
+  <title>Moment Gifts — 6.9×9.2 cm Mini Zine Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,11 +73,6 @@
       clip-path: path('M 42 75 C 42 75 4 49 4 24 C 4 10 15 2 26 2 C 33 2 39 6 42 12 C 45 6 51 2 58 2 C 69 2 80 10 80 24 C 80 49 42 75 42 75 Z');
     }
 
-    /* Photos can be dragged inside their frame */
-    .photo-slot { cursor: grab !important; touch-action: none; }
-    .photo-slot:active { cursor: grabbing !important; }
-    .photo-slot img { user-select: none; -webkit-user-drag: none; will-change: transform; }
-
     /* Interactive photo slot */
     .photo-slot {
       position: relative;
@@ -129,7 +124,7 @@
       transform: rotate(180deg);
     }
 
-    /* Print styling: Exact 24cm x 16cm single sheet (4 x 6cm wide by 2 x 8cm tall) */
+    /* Print styling: 27.7cm x 18.5cm single sheet (4 x 6.9cm wide by 2 x 9.2cm tall), ~2cm spare on A4 landscape for cutting */
     @media print {
       @page {
         size: A4 landscape;
@@ -158,28 +153,32 @@
         display: none !important;
       }
 
+      main { padding: 0 !important; margin: 0 !important; }
+      html, body { height: auto !important; min-height: 0 !important; overflow: hidden !important; }
+
       #print-sheet-wrapper {
         display: flex !important;
         align-items: center;
         justify-content: center;
-        width: 100vw;
-        height: 100vh;
+        width: 29.7cm;
+        height: 20.9cm;
         padding: 0 !important;
         margin: 0 !important;
         background: #FFFFFF !important;
       }
 
       #a4-fold-sheet {
-        width: 24cm !important;
-        height: 16cm !important;
+        width: 960px !important;
+        height: 640px !important;
+        zoom: 1.09; /* 960px x 1.09 = 27.7 cm wide, 640px x 1.09 = 18.5 cm tall on A4 landscape */
         box-shadow: none !important;
         border: 0.25pt solid #CCCCCC !important;
         transform: none !important;
       }
 
       #a4-fold-sheet .zine-page {
-        width: 6cm !important;
-        height: 8cm !important;
+        width: 240px !important;
+        height: 320px !important;
       }
 
       .photo-overlay {
@@ -241,9 +240,9 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-bold text-lg sm:text-xl tracking-tight text-[#1F1E1B]">Moment Gifts — Mini Zine Studio</h1>
-            <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF6EC] border border-[#1F1E1B]">6 × 8 cm • 8 Pages</span>
+            <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF6EC] border border-[#1F1E1B]">6.9 × 9.2 cm • 8 Pages</span>
           </div>
-          <p class="text-xs text-[#1F1E1B]/80 font-medium">Click any photo or text directly to customize • Prints on 1 single A4 sheet (24 × 16 cm)</p>
+          <p class="text-xs text-[#1F1E1B]/80 font-medium">Click any photo or text directly to customize • Prints on 1 single A4 sheet (27.7 × 18.5 cm)</p>
         </div>
       </div>
 
@@ -252,7 +251,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         <!-- View Switcher -->
         <div class="inline-flex rounded-xl bg-[#FAF6EC] p-1 border-2 border-[#1F1E1B]">
           <button id="btn-view-sheet" onclick="switchView('sheet')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-[#1F1E1B] text-[#FAF6EC]">
-            A4 Fold Sheet (24×16 cm)
+            A4 Fold Sheet (27.7×18.5 cm)
           </button>
           <button id="btn-view-booklet" onclick="switchView('booklet')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-[#1F1E1B] hover:bg-[#F4C63D]/40">
             Booklet Preview
@@ -356,7 +355,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         <div class="flex items-center gap-2 font-medium">
           <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F4C63D] border border-[#1F1E1B]"></span>
           <span id="view-description">
-            <strong>Single-Sheet A4 Imposition (24 × 16 cm):</strong> Top row (Pages 5, 4, 3, 2) is auto-rotated 180° so it folds upright into an 8-page 6 × 8 cm booklet.
+            <strong>Single-Sheet A4 Imposition (27.7 × 18.5 cm):</strong> Top row (Pages 5, 4, 3, 2) is auto-rotated 180° so it folds upright into an 8-page 6.9 × 9.2 cm booklet.
           </span>
         </div>
         <div class="flex items-center gap-2">
@@ -462,7 +461,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
   <div id="guide-modal" class="no-print hidden fixed inset-0 z-50 bg-[#1F1E1B]/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#FAF6EC] border-2 border-[#1F1E1B] rounded-3xl max-w-2xl w-full p-6 shadow-[6px_6px_0px_#1F1E1B] max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b-2 border-[#1F1E1B]">
-        <h3 class="text-xl font-bold text-[#1F1E1B]">✂️ How to Print, Cut & Fold Your 6 × 8 cm Mini Zine</h3>
+        <h3 class="text-xl font-bold text-[#1F1E1B]">✂️ How to Print, Cut & Fold Your 6.9 × 9.2 cm Mini Zine</h3>
         <button onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-[#F4C63D] border border-[#1F1E1B] font-bold flex items-center justify-center hover:scale-105">✕</button>
       </div>
 
@@ -484,19 +483,19 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30">
               <span class="font-bold text-[#1F1E1B] block mb-1">Step 1: Print & Trim</span>
-              Print at <strong>100% Actual Size</strong> on A4 Landscape (`24 × 16 cm` print area) and trim off the white outer border.
+              Print at <strong>100% Actual Size</strong> on A4 Landscape (`27.7 × 18.5 cm` print area, about 1 cm spare on the left and right and 1.3 cm at top and bottom). Set Margins to None and Scale to 100%, then trim off the white outer border.
             </div>
             <div class="p-3 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30">
               <span class="font-bold text-[#1F1E1B] block mb-1">Step 2: Crease Grid</span>
-              Fold in half lengthwise (`24 × 8 cm`), unfold, then fold widthwise into 4 vertical strips (`6 × 16 cm`).
+              Fold in half lengthwise (`27.7 × 9.2 cm`), unfold, then fold widthwise into 4 vertical strips (`6.9 × 18.5 cm`).
             </div>
             <div class="p-3 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30">
               <span class="font-bold text-[#1F1E1B] block mb-1">Step 3: Center Slit Cut</span>
-              Fold in half widthwise (`12 × 16 cm`) and cut along the red <strong>CUT SLIT</strong> line between the middle two columns.
+              Fold in half widthwise (`13.8 × 18.5 cm`) and cut along the red <strong>CUT SLIT</strong> line between the middle two columns.
             </div>
             <div class="p-3 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30">
               <span class="font-bold text-[#1F1E1B] block mb-1">Step 4: Pop & Fold</span>
-              Open flat, fold lengthwise so the slit opens into a diamond, and push the ends together into your <strong>6 × 8 cm</strong> booklet!
+              Open flat, fold lengthwise so the slit opens into a diamond, and push the ends together into your <strong>6.9 × 9.2 cm</strong> booklet!
             </div>
           </div>
         </div>
@@ -560,9 +559,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         // Page 2 (MINI2_3 Left)
         p2_badge_title: 'Happy Birthday',
         p2_badge_sub: "Let's celebrate your style",
-        // Page 3 (mood board note)
-        p3_note_title: 'make a wish',
-        p3_note_body: 'another year, more memories to love ♡',
         // Page 4 (MINI3_3 Left)
         p4_script: 'Happy Birthday',
         p4_heart_note: 'Wishing you the happiest birthday. Love. You mean the world to me.',
@@ -833,16 +829,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
                 <div onclick="triggerPhotoUpload('p3_top')" class="photo-slot w-full h-[100px] bg-neutral-200">
                   <img src="${p.p3_top}" class="w-full h-full object-cover" />
                   <div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[8px] font-bold">📷 Edit</div>
-                </div>
-              </div>
-
-              <!-- Handwritten sticky note (fills the empty top-left area, editable) -->
-              <div class="absolute left-3 top-[68px] z-10 w-[92px] -rotate-3">
-                <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-9 h-3 bg-[#E2D3B5]/90 rotate-3 z-20"></div>
-                <div class="cursive-bg shadow-md border border-black/10 px-2 pt-3 pb-1.5">
-                  <div contenteditable="true" oninput="updateText('p3_note_title', this.innerText)" style="font-family:'Caveat',cursive;font-weight:700" class="text-[19px] leading-[1] text-[#1F1E1B]">${t.p3_note_title}</div>
-                  <div contenteditable="true" oninput="updateText('p3_note_body', this.innerText)" style="font-family:'Caveat',cursive;font-weight:600" class="text-[13px] leading-[14px] text-[#5E5246] mt-1">${t.p3_note_body}</div>
-                  <svg class="pointer-events-none ml-auto mt-0.5 w-3.5 h-3.5" viewBox="0 0 24 24" fill="#C9564B"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg>
                 </div>
               </div>
 
@@ -1340,10 +1326,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
           { key: 'p3_bl', label: 'Bottom Left Square Photo' },
           { key: 'p3_br', label: 'Bottom Right Square Photo' }
         ],
-        texts: [
-          { key: 'p3_note_title', label: 'Sticky Note Title' },
-          { key: 'p3_note_body', label: 'Sticky Note Message', multiline: true }
-        ]
+        texts: []
       },
       4: {
         title: 'Page 4 — 4-Photo Collage & Heart Wish',
@@ -1471,167 +1454,26 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     // =========================================================================
     const fileInput = document.getElementById('global-photo-input');
 
-    // ---- Photo fit / position / zoom ----
-    // Each photo can be: "Fill frame" (cover, crops edges) or "Fit whole photo" (nothing cropped).
-    // Drag the photo on the page to reposition, Ctrl/Cmd + scroll to zoom, or use the sidebar sliders.
-    // Pan is stored as a fraction of the frame size, so it stays exact in print / PNG export.
-    function adjOf(k){ return (state.adj||{})[k] || {}; }
-    function getAdj(k){ const a=adjOf(k); return {tx:a.tx, ty:a.ty, z:a.z||1, fit:!!a.fit}; }
-    function saveAdj(k,patch){ state.adj=state.adj||{}; state.adj[k]=Object.assign({},adjOf(k),patch); }
-    const clampN=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-
-    function geom(img,a){
-      const sw=img.offsetWidth, sh=img.offsetHeight, nw=img.naturalWidth, nh=img.naturalHeight;
-      if(!sw||!sh||!nw||!nh) return null;
-      const s = a.fit ? Math.min(sw/nw,sh/nh) : Math.max(sw/nw,sh/nh);
-      const rw=nw*s*a.z, rh=nh*s*a.z;
-      return {sw,sh,rw,rh,mx:Math.max(0,(rw-sw)/2),my:Math.max(0,(rh-sh)/2)};
-    }
-    function effT(k,img){
-      const a=getAdj(k), g=geom(img,a); if(!g) return null;
-      let tx,ty;
-      if(a.tx!==undefined){ tx=a.tx*g.sw; ty=a.ty*g.sh; }
-      else if(a.fit){ tx=0; ty=0; }
-      else { // smart default: keep faces / upper part of the photo in view
-        const f=(state.focus||{})[k]||{cx:0.5,cy:0.38};
-        tx=-(f.cx-0.5)*g.rw; ty=-(f.cy-0.5)*g.rh;
-      }
-      return {a,g,tx:clampN(tx,-g.mx,g.mx),ty:clampN(ty,-g.my,g.my)};
-    }
-    const _avgCache={};
-    function avgColor(img,k){
-      const src=img.currentSrc||img.src, ck=k+'|'+src.length+'|'+src.slice(-40);
-      if(_avgCache[ck]) return _avgCache[ck];
-      try{
-        const c=document.createElement('canvas'); c.width=c.height=1;
-        const x=c.getContext('2d'); x.drawImage(img,0,0,1,1);
-        const d=x.getImageData(0,0,1,1).data;
-        return (_avgCache[ck]='rgb('+d[0]+','+d[1]+','+d[2]+')');
-      }catch(e){ return '#FAF6EC'; }
-    }
-    function keyOf(el){ const m=(el.getAttribute('onclick')||'').match(/triggerPhotoUpload\('(\w+)'\)/); return m?m[1]:null; }
-    function applyOne(img,k){
-      const a=getAdj(k);
-      img.style.objectFit=a.fit?'contain':'cover';
-      img.style.objectPosition='50% 50%';
-      img.style.backgroundColor=a.fit?avgColor(img,k):'';
-      const e=effT(k,img); if(!e) return;
-      img.style.transformOrigin='50% 50%';
-      img.style.transform=(e.tx||e.ty||a.z!==1)
-        ? 'translate('+(e.tx/e.g.sw*100)+'%, '+(e.ty/e.g.sh*100)+'%) scale('+a.z+')' : '';
-    }
-    function applyPhotoAdjust(){
-      document.querySelectorAll('.photo-slot[onclick*="triggerPhotoUpload"]').forEach(el=>{
-        const k=keyOf(el); if(!k) return;
-        const img=el.querySelector('img'); if(!img) return;
-        el.style.overflow='hidden';
-        if(!img.complete||!img.naturalWidth){
-          if(!img._mgl){ img._mgl=1; img.addEventListener('load',()=>{ img._mgl=0; applyOne(img,k); },{once:true}); }
-          return;
-        }
-        applyOne(img,k);
-      });
-    }
-    function imgFor(k){
-      const els=document.querySelectorAll('.photo-slot[onclick*="triggerPhotoUpload(\''+k+'\')"]');
-      for(const el of els){ const i=el.querySelector('img'); if(i&&i.offsetWidth>0) return i; }
-      return null;
-    }
-
-    // ----- Sidebar controls -----
+    // ---- Photo position & zoom adjust ----
+    function adjOf(k){ const a=(state.adj||{})[k]; return a||{x:50,y:50,z:1}; }
     function adjUI(k){
-      const a=getAdj(k), img=imgFor(k), e=img?effT(k,img):null;
-      const vx=e&&e.g.mx>0 ? clampN(50-(e.tx/e.g.mx)*50,0,100) : 50;
-      const vy=e&&e.g.my>0 ? clampN(50-(e.ty/e.g.my)*50,0,100) : 50;
-      const row=(lab,f,min,max,step,val)=>`<label class="flex items-center gap-2 text-[10px] font-semibold"><span class="w-16 shrink-0">${lab}</span><input type="range" data-k="${k}" data-f="${f}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="setAdj('${k}','${f}',this.value)" class="flex-1 accent-[#1F1E1B]"></label>`;
-      const on='bg-[#1F1E1B] text-[#FAF6EC]', off='bg-white text-[#1F1E1B]';
-      return `<details open class="mt-1.5"><summary class="cursor-pointer text-[11px] font-bold text-[#1F1E1B]/70 select-none">Fit, position &amp; zoom</summary><div class="mt-1.5 space-y-1.5">
-        <div class="flex gap-1.5">
-          <button type="button" onclick="setFit('${k}',false)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?off:on}">Fill frame</button>
-          <button type="button" onclick="setFit('${k}',true)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?on:off}">Fit whole photo</button>
-        </div>
-        ${row('Left / Right','x',0,100,1,vx)}${row('Up / Down','y',0,100,1,vy)}${row('Zoom','z',1,3,0.05,a.z)}
-        <div class="text-[10px] text-[#1F1E1B]/60 leading-snug">Tip: drag the photo directly on the page to move it. Ctrl/⌘ + scroll zooms.</div>
-        <button type="button" onclick="resetAdj('${k}')" class="text-[10px] font-bold underline text-[#1F1E1B]/70">Reset this photo</button></div></details>`;
+      const a=adjOf(k);
+      const row=(lab,f,min,max,step,val)=>`<label class="flex items-center gap-2 text-[10px] font-semibold"><span class="w-16 shrink-0">${lab}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" oninput="setAdj('${k}','${f}',this.value)" class="flex-1 accent-[#1F1E1B]"></label>`;
+      return `<details class="mt-1.5"><summary class="cursor-pointer text-[11px] font-bold text-[#1F1E1B]/70 select-none">Adjust position &amp; zoom</summary><div class="mt-1.5 space-y-1">${row('Left / Right','x',0,100,1,a.x)}${row('Up / Down','y',0,100,1,a.y)}${row('Zoom','z',1,3,0.05,a.z)}<button type="button" onclick="resetAdj('${k}')" class="text-[10px] font-bold underline text-[#1F1E1B]/70">Reset this photo</button></div></details>`;
     }
-    function syncAdjUI(k){
-      const img=imgFor(k); if(!img) return;
-      const e=effT(k,img); if(!e) return;
-      const set=(f,v)=>{ const el=document.querySelector('input[data-k="'+k+'"][data-f="'+f+'"]'); if(el) el.value=v; };
-      set('x', e.g.mx>0 ? clampN(50-(e.tx/e.g.mx)*50,0,100) : 50);
-      set('y', e.g.my>0 ? clampN(50-(e.ty/e.g.my)*50,0,100) : 50);
-      set('z', e.a.z);
-    }
-    function setAdj(k,f,v){
-      v=parseFloat(v);
-      if(f==='z'){
-        saveAdj(k,{z:v});
-        // keep the current pan, re-clamped to the new zoom
-        const img=imgFor(k), e=img&&effT(k,img);
-        if(e) saveAdj(k,{tx:e.tx/e.g.sw,ty:e.ty/e.g.sh});
-      } else {
-        const img=imgFor(k), e=img&&effT(k,img); if(!e) return;
-        const cur={tx:e.tx,ty:e.ty};
-        if(f==='x') cur.tx=(50-v)/50*e.g.mx; else cur.ty=(50-v)/50*e.g.my;
-        saveAdj(k,{tx:cur.tx/e.g.sw,ty:cur.ty/e.g.sh});
-      }
-      applyPhotoAdjust();
-      if(f==='z') syncAdjUI(k);
-    }
-    function setFit(k,fit){
-      saveAdj(k,{fit:!!fit}); const a=adjOf(k); delete a.tx; delete a.ty; state.adj[k]=a;
-      applyPhotoAdjust(); renderSidebarControls();
-    }
+    function setAdj(k,f,v){ state.adj=state.adj||{}; const a=Object.assign({},adjOf(k)); a[f]=parseFloat(v); state.adj[k]=a; applyPhotoAdjust(); }
     function resetAdj(k){ if(state.adj) delete state.adj[k]; applyPhotoAdjust(); renderSidebarControls(); }
-
-    // ----- Drag to move, Ctrl/Cmd + wheel to zoom (directly on the page) -----
-    (function(){
-      let drag=null, suppress=false, hinted=false;
-      document.addEventListener('pointerdown',ev=>{
-        if(ev.button>0) return;
-        const el=ev.target.closest&&ev.target.closest('.photo-slot'); if(!el) return;
-        const k=keyOf(el); if(!k) return;
+    function applyPhotoAdjust(){
+      document.querySelectorAll('[onclick*="triggerPhotoUpload"]').forEach(el=>{
+        const m=(el.getAttribute('onclick')||'').match(/'(\w+)'/); if(!m) return;
         const img=el.querySelector('img'); if(!img) return;
-        const e=effT(k,img); if(!e) return;
-        drag={k,img,el,x0:ev.clientX,y0:ev.clientY,tx0:e.tx,ty0:e.ty,moved:false,
-              rot:!!el.closest('.rotate-180-page'),
-              sc:(el.getBoundingClientRect().width/(el.offsetWidth||1))||1};
+        const a=adjOf(m[1]); el.style.overflow='hidden';
+        img.style.objectPosition=a.x+'% '+a.y+'%';
+        img.style.transformOrigin=a.x+'% '+a.y+'%';
+        img.style.transform=a.z!==1?'scale('+a.z+')':'';
       });
-      document.addEventListener('pointermove',ev=>{
-        if(!drag) return;
-        let dx=ev.clientX-drag.x0, dy=ev.clientY-drag.y0;
-        if(!drag.moved && Math.hypot(dx,dy)<5) return;
-        drag.moved=true;
-        if(drag.rot){ dx=-dx; dy=-dy; }          // top-row pages are rotated 180°
-        dx/=drag.sc; dy/=drag.sc;
-        const a=getAdj(drag.k), g=geom(drag.img,a); if(!g) return;
-        saveAdj(drag.k,{tx:clampN(drag.tx0+dx,-g.mx,g.mx)/g.sw, ty:clampN(drag.ty0+dy,-g.my,g.my)/g.sh});
-        applyPhotoAdjust();
-        ev.preventDefault();
-      });
-      const end=()=>{
-        if(drag&&drag.moved){
-          suppress=true; setTimeout(()=>{suppress=false;},80);
-          syncAdjUI(drag.k);
-        }
-        drag=null;
-      };
-      document.addEventListener('pointerup',end);
-      document.addEventListener('pointercancel',end);
-      document.addEventListener('click',ev=>{ if(suppress){ ev.stopPropagation(); ev.preventDefault(); } },true);
-      document.addEventListener('wheel',ev=>{
-        if(!(ev.ctrlKey||ev.metaKey||ev.altKey)) return;
-        const el=ev.target.closest&&ev.target.closest('.photo-slot'); if(!el) return;
-        const k=keyOf(el); if(!k) return;
-        ev.preventDefault();
-        const z=clampN(getAdj(k).z*(ev.deltaY<0?1.06:1/1.06),1,3);
-        setAdj(k,'z',z);
-      },{passive:false});
-    })();
-
+    }
     (function(){ let t; new MutationObserver(()=>{clearTimeout(t);t=setTimeout(applyPhotoAdjust,30);}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('DOMContentLoaded',applyPhotoAdjust); })();
-    // hidden view (booklet / sheet) has no layout yet, so re-apply whenever the view is switched
-    (function(){ const sv=switchView; switchView=function(m){ sv(m); setTimeout(applyPhotoAdjust,0); setTimeout(applyPhotoAdjust,120); }; })();
 
     function triggerPhotoUpload(photoKey) {
       pendingPhotoKey = photoKey;
@@ -1639,56 +1481,15 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
       fileInput.click();
     }
 
-    // Downscale very large phone photos (keeps the page fast and PNG export reliable)
-    function prepareImage(dataUrl, cb) {
-      const im = new Image();
-      im.onload = () => {
-        const MAX = 1800, w = im.naturalWidth, h = im.naturalHeight;
-        if (Math.max(w, h) <= MAX) { cb(dataUrl, im); return; }
-        const s = MAX / Math.max(w, h);
-        const c = document.createElement('canvas');
-        c.width = Math.round(w * s); c.height = Math.round(h * s);
-        const x = c.getContext('2d');
-        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-        x.drawImage(im, 0, 0, c.width, c.height);
-        const out = c.toDataURL('image/jpeg', 0.92);
-        const im2 = new Image(); im2.onload = () => cb(out, im2); im2.src = out;
-      };
-      im.onerror = () => cb(dataUrl, null);
-      im.src = dataUrl;
-    }
-
     fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file || !pendingPhotoKey) return;
-      const key = pendingPhotoKey;
 
       const reader = new FileReader();
       reader.onload = (ev) => {
-        prepareImage(ev.target.result, (finalUrl, imgEl) => {
-          state.photos[key] = finalUrl;
-          if (state.adj) delete state.adj[key];
-          if (state.focus) delete state.focus[key];
-          renderAllViews();
-          showToast('Photo updated! Drag it to reposition • Ctrl/⌘ + scroll to zoom');
-
-          // Where supported (Chrome), centre the frame on detected faces automatically
-          if (imgEl && 'FaceDetector' in window) {
-            (async () => {
-              try {
-                const faces = await new window.FaceDetector({ fastMode: true, maxDetectedFaces: 8 }).detect(imgEl);
-                if (!faces.length) return;
-                let x1 = 1e9, y1 = 1e9, x2 = 0, y2 = 0;
-                faces.forEach(f => { const b = f.boundingBox;
-                  x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y);
-                  x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height); });
-                state.focus = state.focus || {};
-                state.focus[key] = { cx: (x1 + x2) / 2 / imgEl.naturalWidth, cy: (y1 + y2) / 2 / imgEl.naturalHeight };
-                applyPhotoAdjust();
-              } catch (err) { /* detector unavailable - keep default framing */ }
-            })();
-          }
-        });
+        state.photos[pendingPhotoKey] = ev.target.result; if (state.adj) delete state.adj[pendingPhotoKey];
+        renderAllViews();
+        showToast('Photo updated!');
       };
       reader.readAsDataURL(file);
     });
@@ -1746,14 +1547,14 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
         bookletWrap.classList.remove('flex');
         btnSheet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-[#1F1E1B] text-[#FAF6EC]';
         btnBooklet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-[#1F1E1B] hover:bg-[#F4C63D]/40';
-        desc.innerHTML = '<strong>Single-Sheet A4 Imposition (24 × 16 cm):</strong> Top row (Pages 5, 4, 3, 2) is auto-rotated 180° so it folds upright into an 8-page 6 × 8 cm booklet.';
+        desc.innerHTML = '<strong>Single-Sheet A4 Imposition (27.7 × 18.5 cm):</strong> Top row (Pages 5, 4, 3, 2) is auto-rotated 180° so it folds upright into an 8-page 6.9 × 9.2 cm booklet.';
       } else {
         sheetWrap.classList.add('hidden');
         bookletWrap.classList.remove('hidden');
         bookletWrap.classList.add('flex');
         btnBooklet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-[#1F1E1B] text-[#FAF6EC]';
         btnSheet.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-[#1F1E1B] hover:bg-[#F4C63D]/40';
-        desc.innerHTML = '<strong>Booklet Reading Preview:</strong> Preview every 6 × 8 cm spread upright before printing your A4 fold sheet.';
+        desc.innerHTML = '<strong>Booklet Reading Preview:</strong> Preview every 6.9 × 9.2 cm spread upright before printing your A4 fold sheet.';
       }
     }
 
@@ -1797,15 +1598,15 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
       try {
         const sheet = document.getElementById('a4-fold-sheet');
         const canvas = await html2canvas(sheet, {
-          scale: 3, // High-resolution 2880 x 1920 px (~300 DPI at 24x16 cm)
+          scale: 3.4, // ~3264 x 2176 px (~300 DPI at 27.7x18.5 cm)
           useCORS: true,
           backgroundColor: '#FFFFFF'
         });
         const link = document.createElement('a');
-        link.download = 'MomentGifts-MiniZine-6x8cm-A4Sheet.png';
+        link.download = 'MomentGifts-MiniZine-6.9x9.2cm-A4Sheet.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
-        showToast('High-res 24×16 cm print sheet saved!');
+        showToast('High-res 27.7×18.5 cm print sheet saved!');
       } catch (err) {
         console.error(err);
         showToast('Use "Print / Save PDF" if external images block PNG export.');
@@ -1817,14 +1618,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     }
 
     const OCCASION_PRESETS = {"birthday": {"label": "Birthday", "theme": "yellow", "t": {"p1_kicker": "life's best", "p1_title": "MOMENTS", "p1_sub": "made to last", "p1_footer_bold": "PRECIOUS", "p1_footer_sub": "MEMORIES", "p2_badge_title": "Happy Birthday", "p2_badge_sub": "Let's celebrate your style", "p4_script": "Happy Birthday", "p4_heart_note": "Wishing you the happiest birthday. Love. You mean the world to me.", "p6_script": "Butterfly lover", "p7_cutout": "BIRTHDAY", "p7_song_label": "NOW PLAYING", "p7_song_title": "BIRTHDAY VIBES", "p7_song_time": "3:12", "p8_note1": "Thank you for the love, laughter, and all the little things you do. You make ordinary moments feel special. I'm so lucky to have you in my life. Here's to more memories together ♡", "p8_note2": "You don't need a special day to be remembered. You are special every day. Thank you for being you and for being such an important part of my story. ♡"}}, "anniversary": {"label": "Anniversary", "theme": "yellow", "t": {"p1_kicker": "our love, in print", "p1_title": "FOREVER", "p1_sub": "since day one", "p1_footer_bold": "HAPPY", "p1_footer_sub": "ANNIVERSARY", "p2_badge_title": "Happy Anniversary", "p2_badge_sub": "Here's to us", "p4_script": "Happy Anniversary", "p4_heart_note": "Every year with you is my favourite chapter. Here is to forever, my love.", "p6_script": "Our love story", "p7_cutout": "FOREVER", "p7_song_label": "NOW PLAYING", "p7_song_title": "OUR SONG", "p7_song_time": "3:45", "p8_note1": "Thank you for choosing me, every single day. Through every laugh, every fight and every adventure, you are still my favourite person. Here's to more years together ♡", "p8_note2": "Some stories are written once and kept forever. Ours is my favourite. Happy Anniversary, my love. ♡"}}, "valentine": {"label": "Valentine's", "theme": "blush", "t": {"p1_kicker": "with all my love", "p1_title": "LOVE", "p1_sub": "just for you", "p1_footer_bold": "BE MY", "p1_footer_sub": "VALENTINE", "p2_badge_title": "Be Mine", "p2_badge_sub": "Today and always", "p4_script": "Happy Valentine's", "p4_heart_note": "You are my favourite person, my safe place, my always. Happy Valentine's Day, love.", "p6_script": "My Valentine", "p7_cutout": "LOVE", "p7_song_label": "NOW PLAYING", "p7_song_title": "ENDLESS LOVE", "p7_song_time": "3:45", "p8_note1": "Loving you is the easiest thing I have ever done. Thank you for every smile, every hug and every little surprise. I'm so lucky to be yours ♡", "p8_note2": "If I had to choose again, I would choose you every time. Happy Valentine's Day, my love. ♡"}}, "friendship": {"label": "Friendship", "theme": "yellow", "t": {"p1_kicker": "partners in crime", "p1_title": "BESTIES", "p1_sub": "friends forever", "p1_footer_bold": "FRIENDSHIP", "p1_footer_sub": "EDITION", "p2_badge_title": "Best Friends", "p2_badge_sub": "Memories we made", "p4_script": "Best Friends Forever", "p4_heart_note": "Thank you for every laugh, every secret and every crazy memory. Life is better with you.", "p6_script": "Partner in crime", "p7_cutout": "BESTIES", "p7_song_label": "NOW PLAYING", "p7_song_title": "OUR SONG", "p7_song_time": "3:30", "p8_note1": "Thank you for being the one who gets me, even without words. Every trip, every joke and every late-night talk is a memory I'll keep forever ♡", "p8_note2": "Friends like you are rare. Thank you for being my person, in good days and bad. Here's to many more memories. ♡"}}, "wedding": {"label": "Wedding", "theme": "cream", "t": {"p1_kicker": "forever begins", "p1_title": "I DO", "p1_sub": "two hearts, one story", "p1_footer_bold": "OUR WEDDING", "p1_footer_sub": "DAY", "p2_badge_title": "Just Married", "p2_badge_sub": "Our forever begins", "p4_script": "Happily Ever After", "p4_heart_note": "Today I married my best friend. Thank you for choosing me, always.", "p6_script": "Happily ever after", "p7_cutout": "TOGETHER", "p7_song_label": "NOW PLAYING", "p7_song_title": "FIRST DANCE", "p7_song_time": "4:05", "p8_note1": "Today was the start of our greatest adventure. Thank you for saying yes, and for every promise we made today. I can't wait to build a life with you ♡", "p8_note2": "Of all the days of my life, this is my favourite so far. Here's to a lifetime of love, laughter and us. ♡"}}};
-    (function(){
-      const N={birthday:['make a wish','another year, more memories to love ♡'],
-               anniversary:['our story','every day with you is my favourite day ♡'],
-               friendship:['best of us','good times are better with you ♡'],
-               wedding:['forever starts','today, tomorrow & always ♡']};
-      Object.keys(OCCASION_PRESETS).forEach(k=>{ const n=N[k]||['little moments','the best memories are made together ♡'];
-        OCCASION_PRESETS[k].t.p3_note_title=n[0]; OCCASION_PRESETS[k].t.p3_note_body=n[1]; });
-    })();
     function applyPreset(key, fromName) {
       if (!key || !OCCASION_PRESETS[key]) return;
       window._lastPreset = key;
@@ -1860,175 +1653,6 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     window.addEventListener('DOMContentLoaded', () => {
       renderAllViews();
     });
-  </script><!-- ===================================================================
-  PHOTO TRAY ADD-ON  (paste this whole block just BEFORE the final </body>)
-  - Upload many photos at once
-  - Photos stay in a tray (saved in the browser, survive refresh)
-  - Drag a photo from the tray onto any photo frame on the page
-  - Or: tap a tray photo, then tap a frame (works on phone/tablet)
-  - "Auto-fill all frames" button
-  - You can also drag files straight from your folder onto a frame
-==================================================================== -->
-<script>
-(function () {
-  // ---------- tiny IndexedDB store ----------
-  let db = null;
-  const openDB = () => new Promise(res => {
-    try {
-      const r = indexedDB.open('mg_photo_tray', 1);
-      r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'id' });
-      r.onsuccess = () => { db = r.result; res(); };
-      r.onerror = () => res();
-    } catch (e) { res(); }
-  });
-  const tx = m => db.transaction('p', m).objectStore('p');
-  const dbAll = () => new Promise(res => { if (!db) return res([]);
-    const q = tx('readonly').getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); });
-  const dbPut = o => { if (db) try { tx('readwrite').put(o); } catch (e) {} };
-  const dbDel = id => { if (db) try { tx('readwrite').delete(id); } catch (e) {} };
-  const dbClear = () => { if (db) try { tx('readwrite').clear(); } catch (e) {} };
-
-  let tray = [];          // [{id, url}]
-  let selected = null;    // id of tapped photo
-
-  // ---------- helpers ----------
-  const readFile = f => new Promise(res => { const r = new FileReader(); r.onload = e => res(e.target.result); r.readAsDataURL(f); });
-  const shrink = url => new Promise(res => {
-    const im = new Image();
-    im.onload = () => {
-      const MAX = 1800, w = im.naturalWidth, h = im.naturalHeight;
-      if (Math.max(w, h) <= MAX) return res(url);
-      const s = MAX / Math.max(w, h), c = document.createElement('canvas');
-      c.width = Math.round(w * s); c.height = Math.round(h * s);
-      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-      x.drawImage(im, 0, 0, c.width, c.height);
-      res(c.toDataURL('image/jpeg', 0.9));
-    };
-    im.onerror = () => res(url);
-    im.src = url;
-  });
-  const slotKey = el => { const m = (el.getAttribute('onclick') || '').match(/triggerPhotoUpload\('(\w+)'\)/); return m ? m[1] : null; };
-  const slotFrom = t => t.closest && t.closest('.photo-slot[onclick*="triggerPhotoUpload"]');
-
-  function place(key, url) {
-    state.photos[key] = url;
-    if (state.adj) delete state.adj[key];
-    if (state.focus) delete state.focus[key];
-    renderAllViews();
-  }
-
-  async function addFiles(files) {
-    const list = [...files].filter(f => f.type.startsWith('image/'));
-    if (!list.length) return;
-    for (const f of list) {
-      const url = await shrink(await readFile(f));
-      const item = { id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), url };
-      tray.push(item); dbPut(item);
-      renderTray();
-    }
-    showToast(list.length + ' photo(s) added to tray');
-  }
-
-  // ---------- tray UI ----------
-  function buildPanel() {
-    const aside = document.querySelector('aside');
-    if (!aside || document.getElementById('mg-tray')) return;
-    const box = document.createElement('div');
-    box.id = 'mg-tray';
-    box.style.cssText = 'background:#fff;border:2px solid #1F1E1B;border-radius:16px;padding:12px;box-shadow:3px 3px 0 #1F1E1B';
-    box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <span style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7">Photo Tray</span>
-        <span id="mg-count" style="font-size:11px;font-weight:600;opacity:.6"></span>
-      </div>
-      <div id="mg-drop" style="border:2px dashed #1F1E1B80;border-radius:12px;padding:10px;text-align:center;font-size:11px;font-weight:600;cursor:pointer;background:#FAF6EC">
-        📂 Click to select many photos<br><span style="font-weight:500;opacity:.7">or drop them here</span>
-      </div>
-      <input id="mg-files" type="file" accept="image/*" multiple style="display:none">
-      <div id="mg-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;max-height:210px;overflow-y:auto"></div>
-      <div style="font-size:10px;line-height:1.35;margin-top:6px;opacity:.7">Drag a photo onto any frame on the page — or tap a photo, then tap a frame.</div>
-      <div style="display:flex;gap:6px;margin-top:8px">
-        <button id="mg-auto" style="flex:1;padding:6px;border:1.5px solid #1F1E1B;border-radius:10px;background:#1F1E1B;color:#FAF6EC;font-size:11px;font-weight:700">✨ Auto-fill all frames</button>
-        <button id="mg-clear" style="padding:6px 10px;border:1.5px solid #1F1E1B;border-radius:10px;background:#fff;font-size:11px;font-weight:700">Clear</button>
-      </div>`;
-    aside.insertBefore(box, aside.firstChild);
-
-    const drop = box.querySelector('#mg-drop'), inp = box.querySelector('#mg-files');
-    drop.onclick = () => inp.click();
-    inp.onchange = () => { addFiles(inp.files); inp.value = ''; };
-    drop.ondragover = e => { e.preventDefault(); drop.style.background = '#F4C63D55'; };
-    drop.ondragleave = () => drop.style.background = '#FAF6EC';
-    drop.ondrop = e => { e.preventDefault(); drop.style.background = '#FAF6EC'; addFiles(e.dataTransfer.files); };
-
-    box.querySelector('#mg-auto').onclick = () => {
-      if (!tray.length) return showToast('Add photos to the tray first');
-      Object.keys(state.photos).forEach((k, i) => {
-        state.photos[k] = tray[i % tray.length].url;
-        if (state.adj) delete state.adj[k];
-        if (state.focus) delete state.focus[k];
-      });
-      renderAllViews(); showToast('All frames filled — now swap any you like');
-    };
-    box.querySelector('#mg-clear').onclick = () => {
-      if (!tray.length || !confirm('Remove all photos from the tray?')) return;
-      tray = []; selected = null; dbClear(); renderTray();
-    };
-    renderTray();
-  }
-
-  function renderTray() {
-    const grid = document.getElementById('mg-grid'); if (!grid) return;
-    document.getElementById('mg-count').textContent = tray.length ? tray.length + ' photos' : '';
-    grid.innerHTML = '';
-    tray.forEach(it => {
-      const w = document.createElement('div');
-      w.style.cssText = 'position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:grab;border:2px solid ' + (it.id === selected ? '#1F1E1B' : 'transparent') + ';' + (it.id === selected ? 'box-shadow:0 0 0 2px #F4C63D' : '');
-      w.draggable = true;
-      w.innerHTML = `<img src="${it.url}" draggable="false" style="width:100%;height:100%;object-fit:cover"><span title="Remove" style="position:absolute;top:1px;right:1px;width:16px;height:16px;border-radius:50%;background:#1F1E1BCC;color:#fff;font-size:10px;line-height:16px;text-align:center;cursor:pointer">✕</span>`;
-      w.ondragstart = e => { e.dataTransfer.setData('text/mg-photo', it.id); e.dataTransfer.effectAllowed = 'copy'; };
-      w.onclick = e => {
-        if (e.target.tagName === 'SPAN') { tray = tray.filter(t => t.id !== it.id); dbDel(it.id); if (selected === it.id) selected = null; return renderTray(); }
-        selected = (selected === it.id) ? null : it.id; renderTray();
-        if (selected) showToast('Now tap a frame on the page');
-      };
-      grid.appendChild(w);
-    });
-  }
-
-  // ---------- drop onto frames (event delegation: survives re-render) ----------
-  document.addEventListener('dragover', e => {
-    const s = slotFrom(e.target);
-    if (s) { e.preventDefault(); s.style.outline = '3px solid #F4C63D'; }
-  });
-  document.addEventListener('dragleave', e => { const s = slotFrom(e.target); if (s) s.style.outline = ''; });
-  document.addEventListener('drop', async e => {
-    const s = slotFrom(e.target); if (!s) return;
-    e.preventDefault(); s.style.outline = '';
-    const key = slotKey(s); if (!key) return;
-    const id = e.dataTransfer.getData('text/mg-photo');
-    if (id) { const it = tray.find(t => t.id === id); if (it) place(key, it.url); return; }
-    const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/'));   // straight from folder
-    if (f) place(key, await shrink(await readFile(f)));
-  });
-
-  // ---------- tap-to-place (touch friendly) ----------
-  document.addEventListener('click', e => {
-    if (!selected) return;
-    const s = slotFrom(e.target); if (!s) return;
-    const key = slotKey(s), it = tray.find(t => t.id === selected);
-    if (!key || !it) return;
-    e.stopPropagation(); e.preventDefault();
-    place(key, it.url);
-  }, true);
-
-  // ---------- boot ----------
-  async function boot() {
-    await openDB();
-    tray = await dbAll();
-    buildPanel();
-  }
-  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot); else boot();
-})();
-</script>
+  </script>
 </body>
 </html>
