@@ -740,11 +740,11 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
                 <path d="M6 122 Q28 96 52 72" stroke="#4D5442" stroke-width="1.3" fill="none"/>
                 <path d="M3 128 Q16 124 22 126" stroke="#1F1E1B" stroke-width="1.6" fill="none"/>
                 ${[28,38,48,58,68,78,88].map((y, i) => `
-                  <ellipse cx="${25 - i*1.8}" cy="${y}" rx="4.2" ry="2.6" fill="${i%2===0 ? '#8E7CC3' : '#A996D9'}" transform="rotate(-25 ${25 - i*1.8} ${y})"/>
-                  <ellipse cx="${29 - i*1.8}" cy="${y+3}" rx="3.8" ry="2.4" fill="#7764AE" transform="rotate(20 ${29 - i*1.8} ${y+3})"/>
+                  <ellipse cx="25-i*1.8"cy="{y}" rx="4.2" ry="2.6" fill="${i%2===0 ? '#8E7CC3' : '#A996D9'}" transform="rotate(-25 ${25 - i*1.8} ${y})"/>
+                  <ellipse cx="29-i*1.8"cy="{y+3}" rx="3.8" ry="2.4" fill="#7764AE" transform="rotate(20 ${29 - i*1.8} ${y+3})"/>
                 `).join('')}
                 ${[74,81,88,95,102].map((y, i) => `
-                  <ellipse cx="${48 - i*5.5}" cy="${y}" rx="4" ry="2.4" fill="${i%2===0 ? '#9B89CE' : '#7D6AB5'}" transform="rotate(-40 ${48 - i*5.5} ${y})"/>
+                  <ellipse cx="48-i*5.5"cy="{y}" rx="4" ry="2.4" fill="${i%2===0 ? '#9B89CE' : '#7D6AB5'}" transform="rotate(-40 ${48 - i*5.5} ${y})"/>
                 `).join('')}
               </svg>
 
@@ -817,7 +817,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
               <svg class="pointer-events-none absolute top-0 left-1 w-20 h-20 z-10" viewBox="0 0 80 80">
                 <path d="M12 0 L26 28 M12 0 L42 22 M12 0 L18 42" stroke="#9C8D7B" stroke-width="1" fill="none"/>
                 ${[[26,28],[42,22],[18,42],[34,38]].map(([cx,cy]) => `
-                  <g transform="translate(${cx},${cy})">
+                  <g transform="translate(cx,{cy})">
                     ${Array.from({length: 10}, (_, i) => `<ellipse cx="0" cy="-5" rx="1.4" ry="4" fill="#DDA760" transform="rotate(${i*36})"/>`).join('')}
                     <circle cx="0" cy="0" r="2.2" fill="#7D5424"/>
                   </g>
@@ -883,7 +883,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
                 <!-- Bottom-Right Golden Daisy Stems -->
                 <path d="M196 52 L192 22 M202 52 L206 14 M208 52 L218 24" stroke="#7A7260" stroke-width="1" fill="none"/>
                 ${[[192,22],[206,14],[218,24]].map(([cx,cy]) => `
-                  <g transform="translate(${cx},${cy})">
+                  <g transform="translate(cx,{cy})">
                     ${Array.from({length: 10}, (_, i) => `<ellipse cx="0" cy="-5" rx="1.4" ry="4" fill="#DDA760" transform="rotate(${i*36})"/>`).join('')}
                     <circle cx="0" cy="0" r="2.2" fill="#7D5424"/>
                   </g>
@@ -898,7 +898,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
             <div class="zine-page ${rotClass} bg-[#FAF6EC] relative overflow-hidden">
               ${renderPageBgSVG('#FAF6EC', 'none')}
               <!-- Irregular Photo Collage -->
-<div class="absolute inset-0 z-0"><div onclick="triggerPhotoUpload('p4_tl')" class="photo-slot" style="position:absolute;left:0;top:0;width:52%;height:61%;border:1px solid #fff"><img src="${p.p4_tl}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 1</div></div><div onclick="triggerPhotoUpload('p4_tr')" class="photo-slot" style="position:absolute;left:52%;top:0;width:48%;height:46%;border:1px solid #fff"><img src="${p.p4_tr}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 2</div></div><div onclick="triggerPhotoUpload('p4_bl')" class="photo-slot" style="position:absolute;left:0;top:61%;width:52%;height:39%;border:1px solid #fff"><img src="${p.p4_bl}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 3</div></div><div onclick="triggerPhotoUpload('p4_br')" class="photo-slot" style="position:absolute;left:52%;top:46%;width:48%;height:54%;border:1px solid #fff"><img src="${p.p4_br}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 4</div></div></div>
+<div class="absolute inset-0 z-0"><div onclick="triggerPhotoUpload('p4_tl')" class="photo-slot" style="position:absolute;left:0;top:0;width:52%;height:61%;border:1px solid #fff"><img src="p.p4tl"class="w-fullh-fullobject-cover"/><divclass="photo-overlayabsoluteinset-0flexitems-centerjustify-centertext-whitetext-[9px]font-bold">📷Photo1</div></div><divonclick="triggerPhotoUpload('p4tr')"class="photo-slot"style="position:absolute;left:52%;top:0;width:48%;height:46%;border:1pxsolid#fff"><imgsrc="{p.p4_tr}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 2</div></div><div onclick="triggerPhotoUpload('p4_bl')" class="photo-slot" style="position:absolute;left:0;top:61%;width:52%;height:39%;border:1px solid #fff"><img src="p.p4bl"class="w-fullh-fullobject-cover"/><divclass="photo-overlayabsoluteinset-0flexitems-centerjustify-centertext-whitetext-[9px]font-bold">📷Photo3</div></div><divonclick="triggerPhotoUpload('p4br')"class="photo-slot"style="position:absolute;left:52%;top:46%;width:48%;height:54%;border:1pxsolid#fff"><imgsrc="{p.p4_br}" class="w-full h-full object-cover" /><div class="photo-overlay absolute inset-0 flex items-center justify-center text-white text-[9px] font-bold">📷 Photo 4</div></div></div>
 
 <!-- Top-Left White Handwritten "Happy Birthday" + Swirl Doodle -->
               <div class="absolute top-3 left-3 z-10">
@@ -952,7 +952,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
               <svg class="pointer-events-none absolute top-0 left-1 w-20 h-20 z-10" viewBox="0 0 80 80">
                 <path d="M12 0 L26 28 M12 0 L42 22 M12 0 L18 42" stroke="#9C8D7B" stroke-width="1" fill="none"/>
                 ${[[26,28],[42,22],[18,42],[34,38]].map(([cx,cy]) => `
-                  <g transform="translate(${cx},${cy})">
+                  <g transform="translate(cx,{cy})">
                     ${Array.from({length: 10}, (_, i) => `<ellipse cx="0" cy="-5" rx="1.4" ry="4" fill="#DDA760" transform="rotate(${i*36})"/>`).join('')}
                     <circle cx="0" cy="0" r="2.2" fill="#7D5424"/>
                   </g>
@@ -987,7 +987,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
                 <!-- Bottom-Right Golden Daisy Stems -->
                 <path d="M196 52 L192 22 M202 52 L206 14 M208 52 L218 24" stroke="#7A7260" stroke-width="1" fill="none"/>
                 ${[[192,22],[206,14],[218,24]].map(([cx,cy]) => `
-                  <g transform="translate(${cx},${cy})">
+                  <g transform="translate(cx,{cy})">
                     ${Array.from({length: 10}, (_, i) => `<ellipse cx="0" cy="-5" rx="1.4" ry="4" fill="#DDA760" transform="rotate(${i*36})"/>`).join('')}
                     <circle cx="0" cy="0" r="2.2" fill="#7D5424"/>
                   </g>
@@ -1092,7 +1092,7 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
                   const fgHex = tileTextColors[idx % tileTextColors.length];
                   const isPlain = false;
                   return `
-                    <span style="background:${isPlain ? 'transparent' : bgHex}; color:${fgHex}; transform: rotate(${idx % 2 === 0 ? '-4deg' : '4deg'})"
+                    <span style="background:isPlain?'transparent':bgHex;color:{fgHex}; transform: rotate(${idx % 2 === 0 ? '-4deg' : '4deg'})"
                           class="relative inline-block px-1.5 py-0.5 font-serif-editorial font-extrabold text-[17px] leading-none overflow-hidden">
                       ${isPlain ? '' : `<svg class="pointer-events-none absolute inset-0 w-full h-full -z-10" viewBox="0 0 24 28" preserveAspectRatio="none"><rect width="24" height="28" fill="${bgHex}"/></svg>`}
                       ${ch === ' ' ? '&nbsp;' : ch}
@@ -1448,14 +1448,14 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
             html += `
               <div>
                 <label class="block font-semibold mb-1 text-[#1F1E1B]/80">${item.label}</label>
-                <textarea rows="3" oninput="syncSidebarText('${item.key}', this.value)" class="w-full p-2 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30 focus:border-[#1F1E1B] outline-none text-xs">${val}</textarea>
+                <textarea rows="3" oninput="syncSidebarText('item.key',this.value)"class="w-fullp-2rounded-xlbg-[#FAF6EC]borderborder-[#1F1E1B]/30focus:border-[#1F1E1B]outline-nonetext-xs">{val}</textarea>
               </div>
             `;
           } else {
             html += `
               <div>
                 <label class="block font-semibold mb-1 text-[#1F1E1B]/80">${item.label}</label>
-                <input type="text" value="${val.replace(/"/g, '&quot;')}" oninput="syncSidebarText('${item.key}', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30 focus:border-[#1F1E1B] outline-none text-xs font-medium" />
+                <input type="text" value="val.replace(/"/g,'&quot;')"oninput="syncSidebarText('{item.key}', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#FAF6EC] border border-[#1F1E1B]/30 focus:border-[#1F1E1B] outline-none text-xs font-medium" />
               </div>
             `;
           }
@@ -1543,14 +1543,14 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
       const a=getAdj(k), img=imgFor(k), e=img?effT(k,img):null;
       const vx=e&&e.g.mx>0 ? clampN(50-(e.tx/e.g.mx)*50,0,100) : 50;
       const vy=e&&e.g.my>0 ? clampN(50-(e.ty/e.g.my)*50,0,100) : 50;
-      const row=(lab,f,min,max,step,val)=>`<label class="flex items-center gap-2 text-[10px] font-semibold"><span class="w-16 shrink-0">${lab}</span><input type="range" data-k="${k}" data-f="${f}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="setAdj('${k}','${f}',this.value)" class="flex-1 accent-[#1F1E1B]"></label>`;
+      const row=(lab,f,min,max,step,val)=>`<label class="flex items-center gap-2 text-[10px] font-semibold"><span class="w-16 shrink-0">lab</span><inputtype="range"data-k="{k}" data-f="f"min="{min}" max="max"step="{step}" value="val"oninput="setAdj('{k}','${f}',this.value)" class="flex-1 accent-[#1F1E1B]"></label>`;
       const on='bg-[#1F1E1B] text-[#FAF6EC]', off='bg-white text-[#1F1E1B]';
       return `<details open class="mt-1.5"><summary class="cursor-pointer text-[11px] font-bold text-[#1F1E1B]/70 select-none">Fit, position &amp; zoom</summary><div class="mt-1.5 space-y-1.5">
         <div class="flex gap-1.5">
           <button type="button" onclick="setFit('${k}',false)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?off:on}">Fill frame</button>
           <button type="button" onclick="setFit('${k}',true)" class="flex-1 px-2 py-1 rounded-lg border border-[#1F1E1B] text-[10px] font-bold ${a.fit?on:off}">Fit whole photo</button>
         </div>
-        ${row('Left / Right','x',0,100,1,vx)}${row('Up / Down','y',0,100,1,vy)}${row('Zoom','z',1,3,0.05,a.z)}
+        row('Left/Right','x',0,100,1,vx){row('Up / Down','y',0,100,1,vy)}${row('Zoom','z',1,3,0.05,a.z)}
         <div class="text-[10px] text-[#1F1E1B]/60 leading-snug">Tip: drag the photo directly on the page to move it. Ctrl/⌘ + scroll zooms.</div>
         <button type="button" onclick="resetAdj('${k}')" class="text-[10px] font-bold underline text-[#1F1E1B]/70">Reset this photo</button></div></details>`;
     }
@@ -1860,6 +1860,177 @@ document.getElementById('mg-btn').onclick=check;pin.addEventListener('keydown',f
     window.addEventListener('DOMContentLoaded', () => {
       renderAllViews();
     });
-  </script>
+  </script><!-- ===================================================================
+  PHOTO TRAY ADD-ON  (paste this whole block just BEFORE the final </body>)
+  - Upload many photos at once
+  - Photos stay in a tray (saved in the browser, survive refresh)
+  - Drag a photo from the tray onto any photo frame on the page
+  - Or: tap a tray photo, then tap a frame (works on phone/tablet)
+  - "Auto-fill all frames" button
+  - You can also drag files straight from your folder onto a frame
+==================================================================== -->
+<script>
+(function () {
+  // ---------- tiny IndexedDB store ----------
+  let db = null;
+  const openDB = () => new Promise(res => {
+    try {
+      const r = indexedDB.open('mg_photo_tray', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'id' });
+      r.onsuccess = () => { db = r.result; res(); };
+      r.onerror = () => res();
+    } catch (e) { res(); }
+  });
+  const tx = m => db.transaction('p', m).objectStore('p');
+  const dbAll = () => new Promise(res => { if (!db) return res([]);
+    const q = tx('readonly').getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); });
+  const dbPut = o => { if (db) try { tx('readwrite').put(o); } catch (e) {} };
+  const dbDel = id => { if (db) try { tx('readwrite').delete(id); } catch (e) {} };
+  const dbClear = () => { if (db) try { tx('readwrite').clear(); } catch (e) {} };
+
+  let tray = [];          // [{id, url}]
+  let selected = null;    // id of tapped photo
+
+  // ---------- helpers ----------
+  const readFile = f => new Promise(res => { const r = new FileReader(); r.onload = e => res(e.target.result); r.readAsDataURL(f); });
+  const shrink = url => new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const MAX = 1800, w = im.naturalWidth, h = im.naturalHeight;
+      if (Math.max(w, h) <= MAX) return res(url);
+      const s = MAX / Math.max(w, h), c = document.createElement('canvas');
+      c.width = Math.round(w * s); c.height = Math.round(h * s);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', 0.9));
+    };
+    im.onerror = () => res(url);
+    im.src = url;
+  });
+  const slotKey = el => { const m = (el.getAttribute('onclick') || '').match(/triggerPhotoUpload\('(\w+)'\)/); return m ? m[1] : null; };
+  const slotFrom = t => t.closest && t.closest('.photo-slot[onclick*="triggerPhotoUpload"]');
+
+  function place(key, url) {
+    state.photos[key] = url;
+    if (state.adj) delete state.adj[key];
+    if (state.focus) delete state.focus[key];
+    renderAllViews();
+  }
+
+  async function addFiles(files) {
+    const list = [...files].filter(f => f.type.startsWith('image/'));
+    if (!list.length) return;
+    for (const f of list) {
+      const url = await shrink(await readFile(f));
+      const item = { id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), url };
+      tray.push(item); dbPut(item);
+      renderTray();
+    }
+    showToast(list.length + ' photo(s) added to tray');
+  }
+
+  // ---------- tray UI ----------
+  function buildPanel() {
+    const aside = document.querySelector('aside');
+    if (!aside || document.getElementById('mg-tray')) return;
+    const box = document.createElement('div');
+    box.id = 'mg-tray';
+    box.style.cssText = 'background:#fff;border:2px solid #1F1E1B;border-radius:16px;padding:12px;box-shadow:3px 3px 0 #1F1E1B';
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7">Photo Tray</span>
+        <span id="mg-count" style="font-size:11px;font-weight:600;opacity:.6"></span>
+      </div>
+      <div id="mg-drop" style="border:2px dashed #1F1E1B80;border-radius:12px;padding:10px;text-align:center;font-size:11px;font-weight:600;cursor:pointer;background:#FAF6EC">
+        📂 Click to select many photos<br><span style="font-weight:500;opacity:.7">or drop them here</span>
+      </div>
+      <input id="mg-files" type="file" accept="image/*" multiple style="display:none">
+      <div id="mg-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;max-height:210px;overflow-y:auto"></div>
+      <div style="font-size:10px;line-height:1.35;margin-top:6px;opacity:.7">Drag a photo onto any frame on the page — or tap a photo, then tap a frame.</div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button id="mg-auto" style="flex:1;padding:6px;border:1.5px solid #1F1E1B;border-radius:10px;background:#1F1E1B;color:#FAF6EC;font-size:11px;font-weight:700">✨ Auto-fill all frames</button>
+        <button id="mg-clear" style="padding:6px 10px;border:1.5px solid #1F1E1B;border-radius:10px;background:#fff;font-size:11px;font-weight:700">Clear</button>
+      </div>`;
+    aside.insertBefore(box, aside.firstChild);
+
+    const drop = box.querySelector('#mg-drop'), inp = box.querySelector('#mg-files');
+    drop.onclick = () => inp.click();
+    inp.onchange = () => { addFiles(inp.files); inp.value = ''; };
+    drop.ondragover = e => { e.preventDefault(); drop.style.background = '#F4C63D55'; };
+    drop.ondragleave = () => drop.style.background = '#FAF6EC';
+    drop.ondrop = e => { e.preventDefault(); drop.style.background = '#FAF6EC'; addFiles(e.dataTransfer.files); };
+
+    box.querySelector('#mg-auto').onclick = () => {
+      if (!tray.length) return showToast('Add photos to the tray first');
+      Object.keys(state.photos).forEach((k, i) => {
+        state.photos[k] = tray[i % tray.length].url;
+        if (state.adj) delete state.adj[k];
+        if (state.focus) delete state.focus[k];
+      });
+      renderAllViews(); showToast('All frames filled — now swap any you like');
+    };
+    box.querySelector('#mg-clear').onclick = () => {
+      if (!tray.length || !confirm('Remove all photos from the tray?')) return;
+      tray = []; selected = null; dbClear(); renderTray();
+    };
+    renderTray();
+  }
+
+  function renderTray() {
+    const grid = document.getElementById('mg-grid'); if (!grid) return;
+    document.getElementById('mg-count').textContent = tray.length ? tray.length + ' photos' : '';
+    grid.innerHTML = '';
+    tray.forEach(it => {
+      const w = document.createElement('div');
+      w.style.cssText = 'position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:grab;border:2px solid ' + (it.id === selected ? '#1F1E1B' : 'transparent') + ';' + (it.id === selected ? 'box-shadow:0 0 0 2px #F4C63D' : '');
+      w.draggable = true;
+      w.innerHTML = `<img src="${it.url}" draggable="false" style="width:100%;height:100%;object-fit:cover"><span title="Remove" style="position:absolute;top:1px;right:1px;width:16px;height:16px;border-radius:50%;background:#1F1E1BCC;color:#fff;font-size:10px;line-height:16px;text-align:center;cursor:pointer">✕</span>`;
+      w.ondragstart = e => { e.dataTransfer.setData('text/mg-photo', it.id); e.dataTransfer.effectAllowed = 'copy'; };
+      w.onclick = e => {
+        if (e.target.tagName === 'SPAN') { tray = tray.filter(t => t.id !== it.id); dbDel(it.id); if (selected === it.id) selected = null; return renderTray(); }
+        selected = (selected === it.id) ? null : it.id; renderTray();
+        if (selected) showToast('Now tap a frame on the page');
+      };
+      grid.appendChild(w);
+    });
+  }
+
+  // ---------- drop onto frames (event delegation: survives re-render) ----------
+  document.addEventListener('dragover', e => {
+    const s = slotFrom(e.target);
+    if (s) { e.preventDefault(); s.style.outline = '3px solid #F4C63D'; }
+  });
+  document.addEventListener('dragleave', e => { const s = slotFrom(e.target); if (s) s.style.outline = ''; });
+  document.addEventListener('drop', async e => {
+    const s = slotFrom(e.target); if (!s) return;
+    e.preventDefault(); s.style.outline = '';
+    const key = slotKey(s); if (!key) return;
+    const id = e.dataTransfer.getData('text/mg-photo');
+    if (id) { const it = tray.find(t => t.id === id); if (it) place(key, it.url); return; }
+    const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/'));   // straight from folder
+    if (f) place(key, await shrink(await readFile(f)));
+  });
+
+  // ---------- tap-to-place (touch friendly) ----------
+  document.addEventListener('click', e => {
+    if (!selected) return;
+    const s = slotFrom(e.target); if (!s) return;
+    const key = slotKey(s), it = tray.find(t => t.id === selected);
+    if (!key || !it) return;
+    e.stopPropagation(); e.preventDefault();
+    place(key, it.url);
+  }, true);
+
+  // ---------- boot ----------
+  async function boot() {
+    await openDB();
+    tray = await dbAll();
+    buildPanel();
+  }
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
 </body>
 </html>
+
+
